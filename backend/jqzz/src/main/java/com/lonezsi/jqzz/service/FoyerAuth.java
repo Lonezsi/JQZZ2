@@ -32,7 +32,7 @@ import tools.jackson.databind.json.JsonMapper;
 @Service
 public class FoyerAuth {
 
-    public record Account(String id, String handle, String name) {}
+    public record Account(String id, String handle, String name, boolean tester) {}
 
     public static final String COOKIE = "foyer";
     private static final long KEEP_MS = 30_000;
@@ -78,7 +78,8 @@ public class FoyerAuth {
             if (res.statusCode() != 200) return null;
             JsonNode a = json.readTree(res.body()).path("account");
             if (a.isMissingNode() || a.isNull() || a.path("id").asString("").isEmpty()) return null;
-            return new Account(a.path("id").asString(), a.path("handle").asString(""), a.path("name").asString(""));
+            return new Account(a.path("id").asString(), a.path("handle").asString(""), a.path("name").asString(""),
+                    a.path("tester").asBoolean(false));
         } catch (Exception e) {
             return null;
         }

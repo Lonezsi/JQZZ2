@@ -39,6 +39,8 @@ class FoyerSignInTest {
                     ? "{\"account\": {\"id\": \"f-anna\", \"handle\": \"anna\", \"name\": \"Anna K\"}}"
                     : cookie.equals("foyer=bela.cookie.0123")
                     ? "{\"account\": {\"id\": \"f-bela\", \"handle\": \"bela\", \"name\": \"\"}}"
+                    : cookie.equals("foyer=tess.cookie.0123")
+                    ? "{\"account\": {\"id\": \"f-tess\", \"handle\": \"tess\", \"name\": \"Tess\", \"tester\": true}}"
                     : "{\"account\": null}";
             byte[] raw = body.getBytes(StandardCharsets.UTF_8);
             ex.sendResponseHeaders(200, raw.length);
@@ -103,6 +105,16 @@ class FoyerSignInTest {
         String third = send("POST", "/users/register", null, "{\"name\": \"Third\"}").body();
         assertThat(sendKeyed("POST", "/users/" + JsonPath.read(third, "$.id") + "/foyer", "foyer=bela.cookie.0123",
                 JsonPath.read(third, "$.loginKey")).statusCode()).isEqualTo(409);
+    }
+
+    @Test
+    void aTesterGetsAPlayerButNeverAdmin() throws Exception {
+        HttpResponse<String> in = send("POST", "/users/foyer/login", "foyer=tess.cookie.0123", null);
+        assertThat(in.statusCode()).isEqualTo(200);
+        String key = JsonPath.read(in.body(), "$.loginKey");
+        assertThat(in.body()).doesNotContain("\"admin\"");
+        assertThat(sendKeyed("GET", "/admin/question", null, key).statusCode()).isEqualTo(404);
+        assertThat(sendKeyed("GET", "/admin/users", null, key).statusCode()).isEqualTo(404);
     }
 
     private HttpResponse<String> send(String method, String path, String cookie, String json) throws Exception {

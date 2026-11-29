@@ -37,6 +37,8 @@ import jakarta.servlet.http.HttpServletResponse;
 @RequestMapping("/users")
 public class FoyerController {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FoyerController.class);
+
     private final FoyerAuth foyer;
     private final UserRepository users;
     private final SimpMessagingTemplate messaging;
@@ -81,7 +83,9 @@ public class FoyerController {
             user.setFoyerId(account.id());
         }
         user.setOnline(true);
+        // a Foyer sign-in never makes an admin, testers included
         User saved = users.save(user);
+        if (account.tester()) log.info("Foyer tester @{} signed in as player {}", account.handle(), saved.getId());
         // a key of its own for this browser: the others stay signed in
         String key = keys.issue(saved.getId());
         messaging.convertAndSend("/topic/users",
