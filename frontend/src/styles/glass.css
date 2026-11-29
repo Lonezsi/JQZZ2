@@ -278,8 +278,10 @@
   pointer-events: none;
   z-index: 3;
 }
-.jqzz-holo:hover::before {
-  animation-play-state: running;
+@media (hover: hover) {
+  .jqzz-holo:hover::before {
+    animation-play-state: running;
+  }
 }
 .jqzz-holo::after {
   /* the sheen */

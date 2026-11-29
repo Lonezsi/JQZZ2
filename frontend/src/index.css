@@ -379,9 +379,11 @@
   border: 2px solid transparent;
   background-clip: padding-box;
 }
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--text-3);
-  background-clip: padding-box;
+@media (hover: hover) {
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--text-3);
+    background-clip: padding-box;
+  }
 }
 *::-webkit-scrollbar-corner {
   background: transparent;

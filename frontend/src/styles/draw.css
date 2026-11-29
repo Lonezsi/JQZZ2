@@ -122,9 +122,11 @@
 .jqzz-draw-zoom.home {
   opacity: 0.5;
 }
-.jqzz-draw-zoom:hover {
-  opacity: 1;
-  color: var(--text);
+@media (hover: hover) {
+  .jqzz-draw-zoom:hover {
+    opacity: 1;
+    color: var(--text);
+  }
 }
 
 .jqzz-draw-status {
@@ -191,9 +193,11 @@
     background var(--dur-1) var(--ease),
     color var(--dur-1) var(--ease);
 }
-.jqzz-draw-act:hover:not(:disabled) {
-  color: var(--text);
-  background: var(--raised-hover);
+@media (hover: hover) {
+  .jqzz-draw-act:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--raised-hover);
+  }
 }
 .jqzz-draw-act:disabled {
   opacity: 0.4;
@@ -235,10 +239,15 @@
   text-align: left;
   cursor: pointer;
 }
-.jqzz-draw-papers button:hover,
 .jqzz-draw-papers button.on {
   color: var(--text);
   background: var(--raised-hover);
+}
+@media (hover: hover) {
+  .jqzz-draw-papers button:hover {
+    color: var(--text);
+    background: var(--raised-hover);
+  }
 }
 .jqzz-draw-paper-chip {
   width: 16px;
@@ -287,9 +296,11 @@
     color var(--dur-1) var(--ease),
     gap var(--dur-2) var(--ease);
 }
-.jqzz-draw-tool:hover {
-  color: var(--text);
-  background: var(--raised-hover);
+@media (hover: hover) {
+  .jqzz-draw-tool:hover {
+    color: var(--text);
+    background: var(--raised-hover);
+  }
 }
 .jqzz-draw-tool.on {
   gap: 6px;
@@ -328,8 +339,10 @@
     color var(--dur-1) var(--ease),
     rotate var(--dur-2) var(--ease);
 }
-.jqzz-draw-group-more:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .jqzz-draw-group-more:hover {
+    color: var(--text);
+  }
 }
 .jqzz-draw-group-more.open {
   color: var(--accent);
@@ -476,8 +489,10 @@
   cursor: pointer;
   transition: transform var(--dur-1) var(--ease-pop);
 }
-.jqzz-draw-swatch:hover {
-  transform: scale(1.08);
+@media (hover: hover) {
+  .jqzz-draw-swatch:hover {
+    transform: scale(1.08);
+  }
 }
 .jqzz-draw-swatch.on {
   box-shadow:
@@ -869,8 +884,10 @@
   text-align: left;
   cursor: pointer;
 }
-.jqzz-layer-pick:hover {
-  background: var(--raised-hover);
+@media (hover: hover) {
+  .jqzz-layer-pick:hover {
+    background: var(--raised-hover);
+  }
 }
 .jqzz-layer-thumb {
   grid-row: 1 / 3;

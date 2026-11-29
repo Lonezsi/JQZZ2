@@ -53,8 +53,10 @@
   font-weight: 700;
   flex-shrink: 0;
 }
-.jqzz-ai-btn:hover {
-  background: color-mix(in srgb, var(--accent-fill) 88%, var(--text));
+@media (hover: hover) {
+  .jqzz-ai-btn:hover {
+    background: color-mix(in srgb, var(--accent-fill) 88%, var(--text));
+  }
 }
 .jqzz-parse-badge {
   font-family: var(--font-data);
@@ -257,8 +259,10 @@
   text-underline-offset: 3px;
   white-space: nowrap;
 }
-.jqzz-parse-copy:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .jqzz-parse-copy:hover {
+    color: var(--text);
+  }
 }
 
 /* ─── who's coming: the roster card, and the tip that says a quiz can have one ───
@@ -327,9 +331,11 @@
     color var(--dur-1) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-roster-link:hover {
-  color: var(--text);
-  background: var(--sunken);
+@media (hover: hover) {
+  .jqzz-roster-link:hover {
+    color: var(--text);
+    background: var(--sunken);
+  }
 }
 .jqzz-roster-names {
   display: flex;
@@ -406,8 +412,10 @@
   justify-content: center;
   min-width: 28px;
 }
-.jqzz-roster-trash:hover {
-  color: var(--danger);
+@media (hover: hover) {
+  .jqzz-roster-trash:hover {
+    color: var(--danger);
+  }
 }
 .jqzz-roster-key {
   display: inline-flex;
@@ -451,8 +459,10 @@
     border-color var(--dur-1) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-roster-field:hover {
-  border-bottom-color: var(--line-strong);
+@media (hover: hover) {
+  .jqzz-roster-field:hover {
+    border-bottom-color: var(--line-strong);
+  }
 }
 .jqzz-roster-field:focus {
   outline: none;
@@ -530,10 +540,14 @@
   background: var(--line);
   transition: background var(--dur-1) var(--ease);
 }
-.jqzz-text-resize:hover::after,
 .jqzz-text-resize:focus-visible::after,
 .jqzz-text-resize.dragging::after {
   background: var(--line-strong);
+}
+@media (hover: hover) {
+  .jqzz-text-resize:hover::after {
+    background: var(--line-strong);
+  }
 }
 .jqzz-text-resize:focus-visible {
   outline: none;
@@ -585,10 +599,15 @@
   font: inherit;
   font-size: var(--fs-small);
 }
-.jqzz-docs-contents:hover,
 .jqzz-docs-contents[aria-expanded="true"] {
   color: var(--text);
   background: var(--sunken);
+}
+@media (hover: hover) {
+  .jqzz-docs-contents:hover {
+    color: var(--text);
+    background: var(--sunken);
+  }
 }
 .jqzz-docs-toc {
   display: grid;
@@ -607,8 +626,10 @@
   text-align: left;
   cursor: pointer;
 }
-.jqzz-docs-toc button:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .jqzz-docs-toc button:hover {
+    color: var(--accent);
+  }
 }
 .jqzz-docs-num {
   display: inline-block;

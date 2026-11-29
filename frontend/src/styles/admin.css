@@ -113,9 +113,11 @@ ul.jqzz-admin-msg {
   cursor: pointer;
   transition: color var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
 }
-.jqzz-admin-kick:hover:not(:disabled) {
-  color: var(--danger);
-  background: color-mix(in srgb, var(--danger) 14%, transparent);
+@media (hover: hover) {
+  .jqzz-admin-kick:hover:not(:disabled) {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+  }
 }
 .jqzz-admin-kick:focus-visible {
   outline: 2px solid var(--accent);

@@ -66,8 +66,10 @@
   animation: snippetIn var(--dur-2) var(--ease) backwards;
   transition: border-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
 }
-.jqzz-order-item:hover {
-  border-color: var(--accent);
+@media (hover: hover) {
+  .jqzz-order-item:hover {
+    border-color: var(--accent);
+  }
 }
 .jqzz-order-item:active {
   transform: scale(0.98);
@@ -493,9 +495,11 @@ button.jqzz-frame {
     border-color var(--dur-1) var(--ease),
     transform var(--dur-1) var(--ease);
 }
-button.jqzz-frame:hover:not(:disabled) {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  button.jqzz-frame:hover:not(:disabled) {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
 }
 .jqzz-frame.picked {
   border-color: var(--accent);
@@ -732,8 +736,10 @@ button.jqzz-frame:hover:not(:disabled) {
   animation: popIn var(--dur-3) var(--ease-pop) backwards;
   transition: border-color var(--dur-1) var(--ease);
 }
-.jqzz-whoami-name:hover:not(:disabled) {
-  border-color: var(--accent);
+@media (hover: hover) {
+  .jqzz-whoami-name:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
 }
 .jqzz-whoami-name:disabled {
   opacity: 0.45;

@@ -82,8 +82,10 @@
     border-color var(--dur-1) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-toolbar-name:hover {
-  border-color: var(--line);
+@media (hover: hover) {
+  .jqzz-toolbar-name:hover {
+    border-color: var(--line);
+  }
 }
 .jqzz-toolbar-name:focus-visible {
   border-color: var(--accent);
@@ -162,12 +164,14 @@
   opacity: 0;
   transition: opacity var(--dur-2) var(--ease);
 }
-.jqzz-cmdk:hover {
-  color: var(--text);
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--line-strong));
-}
-.jqzz-cmdk:hover::before {
-  opacity: 1;
+@media (hover: hover) {
+  .jqzz-cmdk:hover {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--line-strong));
+  }
+  .jqzz-cmdk:hover::before {
+    opacity: 1;
+  }
 }
 .jqzz-cmdk > * {
   position: relative;
@@ -178,8 +182,10 @@
   color: var(--accent);
   transition: transform 0.7s var(--ease);
 }
-.jqzz-cmdk:hover .jqzz-star {
-  transform: rotate(180deg) scale(1.15);
+@media (hover: hover) {
+  .jqzz-cmdk:hover .jqzz-star {
+    transform: rotate(180deg) scale(1.15);
+  }
 }
 .jqzz-cmdk .jqzz-keys {
   margin-left: 4px;
@@ -203,8 +209,10 @@
     box-shadow var(--dur-2) var(--ease),
     transform var(--dur-1) var(--ease);
 }
-.jqzz-toolbar-btn:hover:not(:disabled) {
-  background: var(--raised-hover);
+@media (hover: hover) {
+  .jqzz-toolbar-btn:hover:not(:disabled) {
+    background: var(--raised-hover);
+  }
 }
 .jqzz-toolbar-btn:active:not(:disabled) {
   transform: scale(0.97);
@@ -217,11 +225,13 @@
   font-weight: 700;
   animation: popIn var(--dur-3) var(--ease-pop) backwards;
 }
-.jqzz-toolbar-btn.run:hover {
-  background: var(--accent-fill);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent-fill) 22%, transparent),
-    0 0 26px -4px var(--accent-fill);
+@media (hover: hover) {
+  .jqzz-toolbar-btn.run:hover {
+    background: var(--accent-fill);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--accent-fill) 22%, transparent),
+      0 0 26px -4px var(--accent-fill);
+  }
 }
 @keyframes popIn {
   from {
@@ -409,8 +419,10 @@
 .jqzz-inspector::before {
   animation-play-state: paused;
 }
-.jqzz-inspector:hover::before {
-  animation-play-state: running;
+@media (hover: hover) {
+  .jqzz-inspector:hover::before {
+    animation-play-state: running;
+  }
 }
 
 /* under the quiz name: who made it, and a way to delete it */

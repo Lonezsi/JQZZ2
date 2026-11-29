@@ -237,9 +237,11 @@
   background: none;
   color: var(--text-3);
 }
-.jqzz-answer-del:hover {
-  color: var(--danger);
-  background: var(--sunken);
+@media (hover: hover) {
+  .jqzz-answer-del:hover {
+    color: var(--danger);
+    background: var(--sunken);
+  }
 }
 .jqzz-answer-move {
   display: none;
@@ -290,9 +292,11 @@
   color: var(--text-2);
   transition: all 0.12s;
 }
-.jqzz-add-answer:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+@media (hover: hover) {
+  .jqzz-add-answer:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 /* People */

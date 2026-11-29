@@ -427,8 +427,12 @@
   }
   :root .jqzz-cmdk,
   :root .jqzz-cmdk.folded,
-  :root .jqzz-cmdk.folded:hover,
   :root .jqzz-cmdk.folded:focus-visible {
     padding: 0;
+  }
+  @media (hover: hover) {
+    :root .jqzz-cmdk.folded:hover {
+      padding: 0;
+    }
   }
 }

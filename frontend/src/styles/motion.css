@@ -18,15 +18,17 @@ a.jqzz-board-name {
   text-underline-offset: 3px;
   transition: text-decoration-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
 }
-.jqzz-link-btn:hover,
-.jqzz-linkish:hover,
-.jqzz-keep-link:hover,
-.jqzz-shelf-empty a:hover,
-.jqzz-tray-note a:hover,
-.jqzz-pcard-line a:hover,
-a.jqzz-board-name:hover {
-  color: var(--text);
-  text-decoration-color: var(--warm);
+@media (hover: hover) {
+  .jqzz-link-btn:hover,
+  .jqzz-linkish:hover,
+  .jqzz-keep-link:hover,
+  .jqzz-shelf-empty a:hover,
+  .jqzz-tray-note a:hover,
+  .jqzz-pcard-line a:hover,
+  a.jqzz-board-name:hover {
+    color: var(--text);
+    text-decoration-color: var(--warm);
+  }
 }
 a.jqzz-board-name {
   text-decoration-color: transparent;
@@ -69,15 +71,19 @@ a.jqzz-board-name {
     background var(--dur-1) var(--ease),
     transform var(--dur-1) var(--ease);
 }
-.jqzz-group:hover .jqzz-add-type,
 .jqzz-add-type:focus-visible {
   opacity: 1;
 }
-.jqzz-add-type:hover {
-  border-style: solid;
-  border-color: var(--warm);
-  color: var(--text);
-  background: color-mix(in srgb, var(--warm) 12%, transparent);
+@media (hover: hover) {
+  .jqzz-group:hover .jqzz-add-type {
+    opacity: 1;
+  }
+  .jqzz-add-type:hover {
+    border-style: solid;
+    border-color: var(--warm);
+    color: var(--text);
+    background: color-mix(in srgb, var(--warm) 12%, transparent);
+  }
 }
 .jqzz-add-type:active {
   transform: scale(0.96);
@@ -99,11 +105,13 @@ a.jqzz-board-name {
 .jqzz-logo-word {
   transition: transform var(--dur-2) var(--ease-pop), text-shadow var(--dur-2) var(--ease);
 }
-.jqzz-logo:hover .jqzz-logo-word {
-  transform: rotate(-3deg) scale(1.06);
-  text-shadow:
-    -1.5px 0 rgba(255, 92, 140, 0.6),
-    1.5px 0 rgba(90, 170, 255, 0.6);
+@media (hover: hover) {
+  .jqzz-logo:hover .jqzz-logo-word {
+    transform: rotate(-3deg) scale(1.06);
+    text-shadow:
+      -1.5px 0 rgba(255, 92, 140, 0.6),
+      1.5px 0 rgba(90, 170, 255, 0.6);
+  }
 }
 .jqzz-sid-label {
   display: flex;
@@ -149,12 +157,14 @@ a.jqzz-board-name {
     color var(--dur-1) var(--ease),
     transform var(--dur-2) var(--ease);
 }
-.jqzz-quiz-item:hover {
-  transform: translateX(3px);
-}
-.jqzz-quiz-item:hover .jqzz-quiz-rhythm {
-  opacity: 0.9;
-  max-width: 100%;
+@media (hover: hover) {
+  .jqzz-quiz-item:hover {
+    transform: translateX(3px);
+  }
+  .jqzz-quiz-item:hover .jqzz-quiz-rhythm {
+    opacity: 0.9;
+    max-width: 100%;
+  }
 }
 .jqzz-quiz-item.active {
   background:
@@ -175,8 +185,10 @@ a.jqzz-board-name {
     transform var(--dur-2) var(--ease),
     border-color var(--dur-1) var(--ease);
 }
-.jqzz-sid-action:hover {
-  transform: translateX(2px);
+@media (hover: hover) {
+  .jqzz-sid-action:hover {
+    transform: translateX(2px);
+  }
 }
 
 /* ─── the game: a stage that arrives, a question that glows ───────── */
@@ -332,8 +344,10 @@ a.jqzz-board-name {
 .jqzz-tile-letter {
   transition: transform var(--dur-2) var(--ease-pop);
 }
-button.jqzz-tile:hover .jqzz-tile-letter {
-  transform: rotate(-8deg) scale(1.1);
+@media (hover: hover) {
+  button.jqzz-tile:hover .jqzz-tile-letter {
+    transform: rotate(-8deg) scale(1.1);
+  }
 }
 .jqzz-tile.picked .jqzz-tile-letter {
   animation: chipPop 500ms var(--ease-pop);
@@ -646,8 +660,10 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     rotate: -1.5deg;
   }
 }
-.jqzz-return-card:hover {
-  translate: 0 -2px;
+@media (hover: hover) {
+  .jqzz-return-card:hover {
+    translate: 0 -2px;
+  }
 }
 .jqzz-return-go {
   flex: 1;
@@ -721,9 +737,13 @@ button.jqzz-tile:hover .jqzz-tile-letter {
   white-space: nowrap;
   transition: translate var(--dur-2) var(--ease);
 }
-.jqzz-return-go:hover .jqzz-return-arrow,
 .jqzz-return-go:focus-visible .jqzz-return-arrow {
   translate: 4px 0;
+}
+@media (hover: hover) {
+  .jqzz-return-go:hover .jqzz-return-arrow {
+    translate: 4px 0;
+  }
 }
 .jqzz-return-go:focus-visible {
   outline: 2px solid var(--accent);
@@ -740,9 +760,11 @@ button.jqzz-tile:hover .jqzz-tile-letter {
   background: none;
   color: var(--text-3);
 }
-.jqzz-return-hide:hover {
-  color: var(--text);
-  background: var(--raised);
+@media (hover: hover) {
+  .jqzz-return-hide:hover {
+    color: var(--text);
+    background: var(--raised);
+  }
 }
 /* left alone, the tickets bob down till only their top edge shows; a hover
    on that edge brings them back up (ReturnToGame.tsx) */
@@ -810,13 +832,17 @@ button.jqzz-tile:hover .jqzz-tile-letter {
   opacity: 0.8;
   transition: opacity var(--dur-1) var(--ease);
 }
-.jqzz-sidebar .jqzz-sid-action:not(.primary):hover::after,
 .jqzz-sidebar .jqzz-search:focus-within::after,
-.jqzz-sidebar .jqzz-people-btn:hover::after,
-.jqzz-sidebar .jqzz-people-btn.open::after,
-.jqzz-play-bar .jqzz-play-btn:not(.ghost):not(.primary):hover::after,
-.jqzz-play-bar .jqzz-play-code:hover::after {
+.jqzz-sidebar .jqzz-people-btn.open::after {
   opacity: 1;
+}
+@media (hover: hover) {
+  .jqzz-sidebar .jqzz-sid-action:not(.primary):hover::after,
+  .jqzz-sidebar .jqzz-people-btn:hover::after,
+  .jqzz-play-bar .jqzz-play-btn:not(.ghost):not(.primary):hover::after,
+  .jqzz-play-bar .jqzz-play-code:hover::after {
+    opacity: 1;
+  }
 }
 /* the search box shows focus with its own accent ring, over the gradient */
 .jqzz-sidebar .jqzz-search:focus-within {
@@ -860,9 +886,11 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     box-shadow var(--dur-2) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-select:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
-  background: color-mix(in srgb, var(--raised) 60%, var(--sunken));
+@media (hover: hover) {
+  .jqzz-select:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+    background: color-mix(in srgb, var(--raised) 60%, var(--sunken));
+  }
 }
 .jqzz-select.open,
 .jqzz-select:focus-visible {
@@ -1158,11 +1186,17 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     top var(--dur-1) var(--ease),
     filter var(--dur-1) var(--ease);
 }
-.jqzz-stash-split:hover::before,
 .jqzz-stash-split.dragging::before {
   top: 4px;
   height: 3px;
   filter: brightness(1.8);
+}
+@media (hover: hover) {
+  .jqzz-stash-split:hover::before {
+    top: 4px;
+    height: 3px;
+    filter: brightness(1.8);
+  }
 }
 
 /* the line above history and stash, cut where the arrow sits: - ^ - */
@@ -1215,21 +1249,27 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     color var(--dur-1) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-stash-arrow:hover {
-  color: var(--text);
-  background: var(--sunken);
+@media (hover: hover) {
+  .jqzz-stash-arrow:hover {
+    color: var(--text);
+    background: var(--sunken);
+  }
 }
 .jqzz-stash-arrow svg {
   transition: transform 420ms var(--ease-pop, var(--ease));
 }
-.jqzz-stash-arrow:hover svg {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .jqzz-stash-arrow:hover svg {
+    transform: translateY(-2px);
+  }
 }
 .jqzz-stash-arrow.open svg {
   transform: rotate(180deg);
 }
-.jqzz-stash-arrow.open:hover svg {
-  transform: rotate(180deg) translateY(2px);
+@media (hover: hover) {
+  .jqzz-stash-arrow.open:hover svg {
+    transform: rotate(180deg) translateY(2px);
+  }
 }
 
 /* the sidebar's right edge: grab it to resize */
@@ -1253,9 +1293,13 @@ button.jqzz-tile:hover .jqzz-tile-letter {
   opacity: 0;
   transition: opacity var(--dur-1) var(--ease);
 }
-.jqzz-sid-resize:hover::after,
 .jqzz-sidebar.resizing .jqzz-sid-resize::after {
   opacity: 0.5;
+}
+@media (hover: hover) {
+  .jqzz-sid-resize:hover::after {
+    opacity: 0.5;
+  }
 }
 @media (max-width: 760px) {
   .jqzz-sidebar > .jqzz-sid-resize {
@@ -1283,8 +1327,10 @@ button.jqzz-tile:hover .jqzz-tile-letter {
 .jqzz-stash-drawer-head a {
   text-decoration: none;
 }
-.jqzz-stash-drawer-head a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .jqzz-stash-drawer-head a:hover {
+    color: var(--text);
+  }
 }
 .jqzz-stash-drawer-title {
   font-size: 22px;
@@ -1370,9 +1416,11 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     background var(--dur-1) var(--ease),
     border-color var(--dur-1) var(--ease);
 }
-.jqzz-stash-drawer-row:hover {
-  background: var(--sunken);
-  border-color: var(--line);
+@media (hover: hover) {
+  .jqzz-stash-drawer-row:hover {
+    background: var(--sunken);
+    border-color: var(--line);
+  }
 }
 .jqzz-stash-drawer-text {
   flex: 1;
@@ -1401,9 +1449,11 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     background var(--dur-1) var(--ease),
     transform var(--dur-2) var(--ease-pop, var(--ease));
 }
-.jqzz-stash-drawer-row:hover .jqzz-stash-drawer-add {
-  color: var(--text);
-  background: var(--raised-hover);
+@media (hover: hover) {
+  .jqzz-stash-drawer-row:hover .jqzz-stash-drawer-add {
+    color: var(--text);
+    background: var(--raised-hover);
+  }
 }
 .jqzz-stash-drawer-row.added .jqzz-stash-drawer-add {
   color: var(--accent);
@@ -1515,9 +1565,11 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     border-color var(--dur-1) var(--ease),
     transform var(--dur-2) var(--ease-pop, var(--ease));
 }
-.jqzz-stash-pic:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .jqzz-stash-pic:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
 }
 .jqzz-stash-pic:active {
   cursor: grabbing;
@@ -1803,9 +1855,13 @@ button.jqzz-tile:hover .jqzz-tile-letter {
   opacity: 0;
   transition: opacity var(--dur-1) var(--ease);
 }
-.jqzz-answer-pic.filled:hover .jqzz-answer-pic-off,
 .jqzz-answer-pic.filled:focus-visible .jqzz-answer-pic-off {
   opacity: 1;
+}
+@media (hover: hover) {
+  .jqzz-answer-pic.filled:hover .jqzz-answer-pic-off {
+    opacity: 1;
+  }
 }
 
 /* ─── a narrow editor (a wide sidebar, the stash, the inspector) ─────
@@ -1846,12 +1902,16 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.8);
     pointer-events: none;
   }
-  .jqzz-card:hover .jqzz-card-actions,
   .jqzz-card:focus-within .jqzz-card-actions,
-  .jqzz-card.selected .jqzz-card-actions,
-  .jqzz-text-block:hover .jqzz-card-actions,
-  .jqzz-divider-block:hover .jqzz-card-actions {
+  .jqzz-card.selected .jqzz-card-actions {
     pointer-events: auto;
+  }
+  @media (hover: hover) {
+    .jqzz-card:hover .jqzz-card-actions,
+    .jqzz-text-block:hover .jqzz-card-actions,
+    .jqzz-divider-block:hover .jqzz-card-actions {
+      pointer-events: auto;
+    }
   }
   .jqzz-group-text {
     font-size: 15px;
@@ -1881,8 +1941,10 @@ button.jqzz-tile:hover .jqzz-tile-letter {
   opacity: 0.45;
   transition: opacity var(--dur-1) var(--ease);
 }
-.jqzz-group-head:hover .jqzz-group-grip {
-  opacity: 1;
+@media (hover: hover) {
+  .jqzz-group-head:hover .jqzz-group-grip {
+    opacity: 1;
+  }
 }
 .jqzz-group.moving {
   opacity: 0.35;
@@ -1936,18 +1998,31 @@ button.jqzz-tile:hover .jqzz-tile-letter {
   opacity: 0;
   padding-left: 0;
 }
-.jqzz-cmdk.folded:hover,
 .jqzz-cmdk.folded:focus-visible {
   padding-left: 12px;
 }
-.jqzz-cmdk.folded:hover .jqzz-cmdk-more,
+@media (hover: hover) {
+  .jqzz-cmdk.folded:hover {
+    padding-left: 12px;
+  }
+}
 .jqzz-cmdk.folded:focus-visible .jqzz-cmdk-more {
   grid-template-columns: 1fr;
 }
-.jqzz-cmdk.folded:hover .jqzz-cmdk-inner,
+@media (hover: hover) {
+  .jqzz-cmdk.folded:hover .jqzz-cmdk-more {
+    grid-template-columns: 1fr;
+  }
+}
 .jqzz-cmdk.folded:focus-visible .jqzz-cmdk-inner {
   opacity: 1;
   padding-left: 8px;
+}
+@media (hover: hover) {
+  .jqzz-cmdk.folded:hover .jqzz-cmdk-inner {
+    opacity: 1;
+    padding-left: 8px;
+  }
 }
 
 /* ─── a quiz still being drawn: where the rest of it will be ────────── */
@@ -2045,13 +2120,17 @@ button.jqzz-tile:hover .jqzz-tile-letter {
     background var(--dur-1) var(--ease),
     border-color var(--dur-1) var(--ease);
 }
-.jqzz-group-head:hover .jqzz-group-del,
 .jqzz-group-del:focus-visible {
   opacity: 1;
 }
-.jqzz-group-del:hover {
-  color: var(--danger);
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
+@media (hover: hover) {
+  .jqzz-group-head:hover .jqzz-group-del {
+    opacity: 1;
+  }
+  .jqzz-group-del:hover {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+  }
 }
 /* armed: it asks before it takes the whole question */
 .jqzz-group-del-text {
@@ -2176,10 +2255,12 @@ body:has(.jqzz-modal-overlay) .jqzz-inbox {
     color var(--dur-1) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-inbox-all:hover,
-.jqzz-inbox-clear:hover {
-  color: var(--text);
-  background: var(--sunken);
+@media (hover: hover) {
+  .jqzz-inbox-all:hover,
+  .jqzz-inbox-clear:hover {
+    color: var(--text);
+    background: var(--sunken);
+  }
 }
 .jqzz-inbox-clear {
   padding: 0;
@@ -2233,8 +2314,10 @@ body:has(.jqzz-modal-overlay) .jqzz-inbox {
   text-decoration: none;
   background: color-mix(in srgb, var(--surface-solid) 80%, transparent);
 }
-.jqzz-inbox-more:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .jqzz-inbox-more:hover {
+    color: var(--text);
+  }
 }
 
 /* one notification */
@@ -2326,9 +2409,11 @@ body:has(.jqzz-modal-overlay) .jqzz-inbox {
     color var(--dur-1) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-alert-x:hover {
-  color: var(--text);
-  background: var(--sunken);
+@media (hover: hover) {
+  .jqzz-alert-x:hover {
+    color: var(--text);
+    background: var(--sunken);
+  }
 }
 .jqzz-alert.read {
   opacity: 0.6;
@@ -2434,8 +2519,10 @@ body:has(.jqzz-modal-overlay) .jqzz-inbox {
   animation: noteListIn 320ms var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * 30ms);
 }
-.jqzz-invite-group li:hover {
-  background: var(--sunken);
+@media (hover: hover) {
+  .jqzz-invite-group li:hover {
+    background: var(--sunken);
+  }
 }
 .jqzz-invite-face {
   position: relative;
@@ -2919,9 +3006,11 @@ body:has(.jqzz-return-card + .jqzz-return-card) .jqzz-play-frame {
     border-color var(--dur-1) var(--ease),
     transform var(--dur-1) var(--ease);
 }
-.jqzz-google-btn:hover:not(:disabled) {
-  background: var(--raised-hover);
-  border-color: var(--accent);
+@media (hover: hover) {
+  .jqzz-google-btn:hover:not(:disabled) {
+    background: var(--raised-hover);
+    border-color: var(--accent);
+  }
 }
 .jqzz-google-btn:active:not(:disabled) {
   transform: scale(0.98);

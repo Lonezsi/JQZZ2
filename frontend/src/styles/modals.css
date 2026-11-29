@@ -181,8 +181,10 @@
     filter: blur(4px);
   }
 }
-.jqzz-cmd-pill:hover {
-  color: var(--text-2);
+@media (hover: hover) {
+  .jqzz-cmd-pill:hover {
+    color: var(--text-2);
+  }
 }
 .jqzz-cmd-pill[aria-pressed="true"] {
   color: var(--text);
@@ -374,8 +376,10 @@
   transition: filter 2s cubic-bezier(0.55, 0.085, 0.68, 0.53);
   cursor: default;
 }
-.jqzz-handle-glow:hover {
-  filter: brightness(1.5) blur(0);
+@media (hover: hover) {
+  .jqzz-handle-glow:hover {
+    filter: brightness(1.5) blur(0);
+  }
 }
 
 .jqzz-modal .jqzz-field-label {
@@ -470,9 +474,11 @@
     border-color var(--dur-1) var(--ease),
     box-shadow var(--dur-2) var(--ease);
 }
-.jqzz-dice:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 18px -6px var(--accent);
+@media (hover: hover) {
+  .jqzz-dice:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 18px -6px var(--accent);
+  }
 }
 .jqzz-dice:active span {
   animation: diceRoll 420ms var(--ease-pop);
@@ -510,8 +516,10 @@
     transform var(--dur-1) var(--ease),
     color var(--dur-1) var(--ease);
 }
-.jqzz-modal-btn:hover:not(:disabled) {
-  background: var(--raised-hover);
+@media (hover: hover) {
+  .jqzz-modal-btn:hover:not(:disabled) {
+    background: var(--raised-hover);
+  }
 }
 .jqzz-modal-btn:active:not(:disabled) {
   transform: scale(0.97);
@@ -522,11 +530,13 @@
   color: var(--on-accent);
   font-weight: 700;
 }
-.jqzz-modal-btn.primary:hover:not(:disabled) {
-  background: var(--accent-fill);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent-fill) 22%, transparent),
-    0 0 26px -4px var(--accent-fill);
+@media (hover: hover) {
+  .jqzz-modal-btn.primary:hover:not(:disabled) {
+    background: var(--accent-fill);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--accent-fill) 22%, transparent),
+      0 0 26px -4px var(--accent-fill);
+  }
 }
 .jqzz-modal-btn.ghost {
   flex: 0 1 auto;
@@ -536,12 +546,14 @@
   color: var(--text-2);
   font-size: var(--fs-small);
 }
-.jqzz-modal-btn.ghost:hover:not(:disabled) {
-  color: var(--text);
-  background: var(--sunken);
-}
-.jqzz-modal-btn.danger:hover:not(:disabled) {
-  color: var(--danger);
+@media (hover: hover) {
+  .jqzz-modal-btn.ghost:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--sunken);
+  }
+  .jqzz-modal-btn.danger:hover:not(:disabled) {
+    color: var(--danger);
+  }
 }
 
 /* the name, huge, out of focus and split behind the identity dialog */
@@ -589,8 +601,10 @@
   position: relative;
   transition: border-color var(--dur-1) var(--ease);
 }
-.jqzz-file-drop:hover {
-  border-color: var(--accent);
+@media (hover: hover) {
+  .jqzz-file-drop:hover {
+    border-color: var(--accent);
+  }
 }
 .jqzz-file-drop:focus-within {
   outline: 2px solid var(--accent);
@@ -638,9 +652,11 @@ select.jqzz-modal-input option {
     border-color var(--dur-1) var(--ease),
     transform var(--dur-2) var(--ease);
 }
-.jqzz-image-gallery-item:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .jqzz-image-gallery-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
 }
 .jqzz-gallery-thumb {
   width: 100%;
@@ -658,8 +674,10 @@ select.jqzz-modal-input option {
   object-fit: cover;
   transition: transform var(--dur-3) var(--ease);
 }
-.jqzz-image-gallery-item:hover .jqzz-gallery-thumb img {
-  transform: scale(1.06);
+@media (hover: hover) {
+  .jqzz-image-gallery-item:hover .jqzz-gallery-thumb img {
+    transform: scale(1.06);
+  }
 }
 .jqzz-gallery-ref {
   font-family: var(--font-data);
@@ -709,8 +727,10 @@ select.jqzz-modal-input option {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.jqzz-privacy-link:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .jqzz-privacy-link:hover {
+    color: var(--accent);
+  }
 }
 
 /* coming out of the commands button and going back into it

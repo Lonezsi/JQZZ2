@@ -33,8 +33,10 @@
   flex-shrink: 0;
   transition: transform var(--dur-3) var(--ease-pop);
 }
-.jqzz-logo:hover .jqzz-logo-mark {
-  transform: rotate(-6deg) scale(1.06);
+@media (hover: hover) {
+  .jqzz-logo:hover .jqzz-logo-mark {
+    transform: rotate(-6deg) scale(1.06);
+  }
 }
 .jqzz-logo-word {
   font-size: 26px;
@@ -70,9 +72,11 @@
 .jqzz-sid-action .jqzz-keys {
   margin-left: auto;
 }
-.jqzz-sid-action:hover {
-  background: var(--raised-hover);
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  .jqzz-sid-action:hover {
+    background: var(--raised-hover);
+    border-color: var(--line-strong);
+  }
 }
 .jqzz-sid-action:active {
   transform: scale(0.98);
@@ -83,10 +87,12 @@
   color: var(--on-accent);
   font-weight: 700;
 }
-.jqzz-sid-action.primary:hover {
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent-fill) 20%, transparent),
-    0 0 24px -6px var(--accent-fill);
+@media (hover: hover) {
+  .jqzz-sid-action.primary:hover {
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--accent-fill) 20%, transparent),
+      0 0 24px -6px var(--accent-fill);
+  }
 }
 .jqzz-sid-action.primary .jqzz-plus {
   width: 22px;
@@ -235,10 +241,12 @@
     border-color var(--dur-1) var(--ease),
     transform var(--dur-1) var(--ease);
 }
-.jqzz-icon-btn:hover {
-  color: var(--text);
-  border-color: var(--line-strong);
-  background: var(--raised-hover);
+@media (hover: hover) {
+  .jqzz-icon-btn:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+    background: var(--raised-hover);
+  }
 }
 .jqzz-icon-btn:active {
   transform: scale(0.92);
@@ -249,8 +257,10 @@
   color: var(--on-accent);
   font-weight: 700;
 }
-.jqzz-icon-btn.accent:hover {
-  box-shadow: 0 0 18px -2px var(--accent-fill);
+@media (hover: hover) {
+  .jqzz-icon-btn.accent:hover {
+    box-shadow: 0 0 18px -2px var(--accent-fill);
+  }
 }
 
 /* Quiz list */
@@ -277,9 +287,11 @@
     background var(--dur-1) var(--ease),
     color var(--dur-1) var(--ease);
 }
-.jqzz-quiz-item:hover {
-  background: var(--raised-hover);
-  color: var(--text);
+@media (hover: hover) {
+  .jqzz-quiz-item:hover {
+    background: var(--raised-hover);
+    color: var(--text);
+  }
 }
 .jqzz-quiz-item.active {
   color: var(--text);
@@ -352,10 +364,12 @@
     background var(--dur-2) var(--ease);
 }
 /* the old lift: nudges up-right and leaves a violet edge behind */
-.jqzz-identity:hover {
-  background: var(--raised-hover);
-  transform: translate(2px, -2px);
-  box-shadow: -2px 2px 0 var(--accent-fill);
+@media (hover: hover) {
+  .jqzz-identity:hover {
+    background: var(--raised-hover);
+    transform: translate(2px, -2px);
+    box-shadow: -2px 2px 0 var(--accent-fill);
+  }
 }
 .jqzz-identity-text {
   min-width: 0;
@@ -435,10 +449,15 @@
     border-color var(--dur-1) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-people-btn:hover,
 .jqzz-people-btn.open {
   border-color: var(--line-strong);
   background: var(--raised-hover);
+}
+@media (hover: hover) {
+  .jqzz-people-btn:hover {
+    border-color: var(--line-strong);
+    background: var(--raised-hover);
+  }
 }
 .jqzz-people-btn .jqzz-annot {
   color: var(--text-2);
@@ -462,8 +481,10 @@
 .jqzz-stack-avatar + .jqzz-stack-avatar {
   margin-left: -7px;
 }
-.jqzz-people-btn:hover .jqzz-stack-avatar + .jqzz-stack-avatar {
-  margin-left: -3px;
+@media (hover: hover) {
+  .jqzz-people-btn:hover .jqzz-stack-avatar + .jqzz-stack-avatar {
+    margin-left: -3px;
+  }
 }
 .jqzz-stack-avatar {
   transition: margin var(--dur-2) var(--ease);
@@ -517,9 +538,13 @@ button.jqzz-user-row {
   border-radius: var(--radius-sm);
   transition: background var(--dur-1) var(--ease);
 }
-button.jqzz-user-row:hover,
 button.jqzz-user-row:focus-visible {
   background: var(--raised-hover);
+}
+@media (hover: hover) {
+  button.jqzz-user-row:hover {
+    background: var(--raised-hover);
+  }
 }
 button.jqzz-user-row:active {
   transform: scale(0.99);
@@ -548,9 +573,11 @@ button.jqzz-user-row:active {
     background var(--dur-1) var(--ease),
     color var(--dur-1) var(--ease);
 }
-.jqzz-sid-places a:hover {
-  background: var(--raised-hover);
-  color: var(--text);
+@media (hover: hover) {
+  .jqzz-sid-places a:hover {
+    background: var(--raised-hover);
+    color: var(--text);
+  }
 }
 .jqzz-sid-places a .jqzz-keys {
   margin-left: auto;
@@ -583,10 +610,14 @@ button.jqzz-user-row:active {
   right: 6px;
   opacity: 0;
 }
-.jqzz-quiz-row:hover .jqzz-delete-quiz.in-list,
 .jqzz-quiz-row:focus-within .jqzz-delete-quiz.in-list,
 .jqzz-delete-quiz.in-list.armed {
   opacity: 1;
+}
+@media (hover: hover) {
+  .jqzz-quiz-row:hover .jqzz-delete-quiz.in-list {
+    opacity: 1;
+  }
 }
 @media (hover: none) {
   .jqzz-quiz-row.active .jqzz-delete-quiz.in-list {
@@ -613,9 +644,11 @@ button.jqzz-user-row:active {
     border-color var(--dur-1) var(--ease),
     background var(--dur-1) var(--ease);
 }
-.jqzz-delete-quiz:hover {
-  color: var(--danger);
-  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+@media (hover: hover) {
+  .jqzz-delete-quiz:hover {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  }
 }
 .jqzz-delete-quiz.armed {
   color: var(--danger);
@@ -676,8 +709,10 @@ button.jqzz-user-row:active {
   text-align: left;
   transition: background var(--dur-1) var(--ease);
 }
-.jqzz-people-requests:hover {
-  background: color-mix(in srgb, var(--warm) 18%, transparent);
+@media (hover: hover) {
+  .jqzz-people-requests:hover {
+    background: color-mix(in srgb, var(--warm) 18%, transparent);
+  }
 }
 
 /* the first load: away while the camera climbs to the front page's star,
