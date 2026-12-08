@@ -141,6 +141,11 @@
   .jqzz-search {
     min-height: 44px;
   }
+  /* the field is the tap target, not just the text line inside it */
+  .jqzz-search input {
+    align-self: stretch;
+    min-height: 44px;
+  }
 
   /* Toolbar: menu, mode, commands, start; the name gets its own line */
   .jqzz-menu-btn {
