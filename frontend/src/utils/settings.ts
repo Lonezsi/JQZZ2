@@ -39,7 +39,9 @@ const OFF = ["off", "false", "no", "0"];
 export function parseSettings(text: string | undefined): Partial<QuizSettings> {
   const out: Partial<QuizSettings> = {};
   for (const part of (text ?? "").split(/[,;]/)) {
-    const [rawKey, rawValue] = part.split("=").map((s) => s?.trim().toLowerCase());
+    const eq = part.indexOf("=");
+    const rawKey = (eq < 0 ? part : part.slice(0, eq)).trim().toLowerCase();
+    const rawValue = eq < 0 ? undefined : part.slice(eq + 1).trim().toLowerCase();
     if (!rawKey) continue;
     const value = rawValue ?? "on";
     const on = !OFF.includes(value);
@@ -47,7 +49,8 @@ export function parseSettings(text: string | undefined): Partial<QuizSettings> {
       out[rawKey] = on;
     }
     if (rawKey === "points") {
-      const n = Number(value.replace(/^[x×]/, ""));
+      const digits = value.replace(/^[x×]/, "");
+      const n = digits === "" ? NaN : Number(digits);
       out.points = Number.isFinite(n) ? Math.max(0, Math.min(10, n)) : 1;
     }
   }

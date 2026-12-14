@@ -171,6 +171,10 @@ check("match: pairs keep their other half", v2.questions[3].answers.map((a) => a
 check("telephone: rounds", parseOptions(v2.questions[6].options).rounds === "4");
 check("typed: accents survive", v2.questions[0].answers[1].text === "Reykjavík");
 check("speed: a setting", parseSettings(v2.actions[0].preview).speed === true, v2.actions[0].preview);
+for (const t of ["points=", "points= ", "points=x", "points=abc", "points=2=3"]) {
+  check(`points: "${t}" reads as x1 like the server`, parseSettings(t).points === 1, parseSettings(t));
+}
+check("points: x2 and 0 still read", parseSettings("points=x2").points === 2 && parseSettings("points=0").points === 0);
 
 // ─── friendly writing ─────────────────────────────────────────────────
 const written = quizToScript(quizOf(v1.actions));
