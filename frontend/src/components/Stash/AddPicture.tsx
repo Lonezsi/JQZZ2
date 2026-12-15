@@ -8,6 +8,8 @@ import type { StashItem, StashKind } from "../../types/stash";
 import { ImageUploadModal } from "../Modals/ImageUploadModal";
 import { Glyph } from "../common/Glyph";
 import { Popover } from "../common/Popover";
+import { NoticeBar } from "../common/NoticeBar";
+import { notifyError } from "../../utils/notice";
 
 /** what a share link names, by the word in it (#/stash/add/<kind>/<ref>) */
 const LINK_KINDS: Record<string, StashKind> = {
@@ -237,7 +239,7 @@ export const DrawStudio: React.FC<{
       a.click();
       window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     } catch (err) {
-      window.alert(err instanceof Error ? err.message : "Couldn't export it");
+      notifyError(err instanceof Error ? err.message : "Couldn't export it");
     }
   };
 
@@ -327,6 +329,7 @@ export const DrawStudio: React.FC<{
           </div>
         </div>
       )}
+      <NoticeBar />
     </div>,
     document.body,
   );
