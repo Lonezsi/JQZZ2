@@ -48,6 +48,7 @@ import com.lonezsi.jqzz.service.LoginKeys;
 import com.lonezsi.jqzz.service.NotificationService;
 import com.lonezsi.jqzz.service.QuizService;
 import com.lonezsi.jqzz.util.AdminSecret;
+import com.lonezsi.jqzz.util.Names;
 
 /**
  * The admin panel's API: everything, everyone's. Two locks in front of it. The
@@ -220,8 +221,7 @@ public class AdminController {
         User u = person(id);
         String name = body.get("name");
         if (name != null) {
-            if (name.isBlank()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A name can't be empty");
-            u.setName(name.trim());
+            u.setName(Names.cleanName(name));
         }
         String handle = body.get("handle");
         if (handle != null && !handle.equals(u.getHandle())) {

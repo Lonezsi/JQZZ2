@@ -293,6 +293,7 @@ export const IdentityModal: React.FC<IdentityModalProps> = ({
                   <input
                     id="jqzz-name"
                     className="jqzz-modal-input"
+                    maxLength={40}
                     placeholder="e.g. lonezsi"
                     value={name}
                     onChange={(e) => setName(e.target.value)}

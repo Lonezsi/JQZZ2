@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.servlet.http.HttpServletResponse;
 
+import com.lonezsi.jqzz.util.Names;
 import com.lonezsi.jqzz.config.LoginKeyFilter;
 import com.lonezsi.jqzz.service.LoginKeys;
 import com.lonezsi.jqzz.model.User;
@@ -54,7 +55,8 @@ public class UserController {
 
         String id = IdGenerator.generateId();
 
-        String baseHandle = IdGenerator.generateHandle(request.getName());
+        String name = Names.cleanName(request.getName());
+        String baseHandle = IdGenerator.generateHandle(name);
         String handle = baseHandle;
 
         int attempts = 0;
@@ -73,7 +75,7 @@ public class UserController {
 
         User user = new User();
         user.setId(id);
-        user.setName(request.getName());
+        user.setName(name);
         user.setHandle(handle);
         user.setOnline(true);
 
@@ -168,7 +170,7 @@ public class UserController {
     public ResponseEntity<Map<String, Object>> updateName(@PathVariable String id, @RequestBody Map<String,String> body) {
         return userRepository.findById(id)
                 .map(user -> {
-                    user.setName(body.get("name"));
+                    user.setName(Names.cleanName(body.get("name")));
                     User saved = userRepository.save(user);
                     return ResponseEntity.ok(self(saved));
                 })
@@ -179,7 +181,7 @@ public class UserController {
     public ResponseEntity<Map<String, Object>> update(@PathVariable String id, @RequestBody Map<String, String> body) {
         return userRepository.findById(id)
                 .map(user -> {
-                    if (body.containsKey("name")) user.setName(body.get("name"));
+                    if (body.containsKey("name")) user.setName(Names.cleanName(body.get("name")));
                     if (body.containsKey("handle")) {
                         String newHandle = sanitizeHandle(body.get("handle"));
                         if (newHandle == null) {
