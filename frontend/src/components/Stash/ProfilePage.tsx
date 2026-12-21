@@ -3,6 +3,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { usePresence } from "../../hooks/usePresence";
 import { useFriends } from "../../hooks/useFriends";
 import { errorMessage } from "../../services/api";
+import { notifyError } from "../../utils/notice";
 import { profileService, stashService } from "../../services/stashService";
 import type { FriendPerson } from "../../services/friendService";
 import type { Profile, StashItem } from "../../types/stash";
@@ -262,7 +263,7 @@ const FriendButton: React.FC<{ status: Profile["friendship"]; otherId: string; f
   const [busy, setBusy] = useState(false);
   const run = (p: Promise<unknown>) => {
     setBusy(true);
-    p.catch(() => {}).finally(() => setBusy(false));
+    p.catch((e) => notifyError(`couldn't do that: ${errorMessage(e)}`)).finally(() => setBusy(false));
   };
   if (status === "self") return null;
   if (status === "incoming") {
@@ -379,7 +380,7 @@ const AboutYou: React.FC<{ profile: Profile; me: string; friends: Friends; query
   const [busy, setBusy] = useState<string | null>(null);
   const answer = (otherId: string, accept: boolean) => {
     setBusy(otherId);
-    (accept ? friends.add(otherId) : friends.remove(otherId)).catch(() => {}).finally(() => setBusy(null));
+    (accept ? friends.add(otherId) : friends.remove(otherId)).catch((e) => notifyError(`couldn't do that: ${errorMessage(e)}`)).finally(() => setBusy(null));
   };
   return (
     <div className="jqzz-about">

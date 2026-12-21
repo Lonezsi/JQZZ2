@@ -8,7 +8,6 @@ import type { StashItem, StashKind } from "../../types/stash";
 import { ImageUploadModal } from "../Modals/ImageUploadModal";
 import { Glyph } from "../common/Glyph";
 import { Popover } from "../common/Popover";
-import { NoticeBar } from "../common/NoticeBar";
 import { notifyError } from "../../utils/notice";
 
 /** what a share link names, by the word in it (#/stash/add/<kind>/<ref>) */
@@ -329,7 +328,6 @@ export const DrawStudio: React.FC<{
           </div>
         </div>
       )}
-      <NoticeBar />
     </div>,
     document.body,
   );

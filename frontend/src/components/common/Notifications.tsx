@@ -6,6 +6,8 @@ import { go, useHashRoute } from "../../hooks/useHashRoute";
 import type { AppNotification } from "../../services/notificationService";
 import type { User } from "../../types";
 import { when } from "../../utils/format";
+import { errorMessage } from "../../services/api";
+import { notifyError } from "../../utils/notice";
 import { Avatar } from "./Avatar";
 import { Glyph } from "./Glyph";
 import { keyOf } from "../../constants/commands";
@@ -134,7 +136,7 @@ export const NotificationCard: React.FC<{ n: AppNotification; onRead: () => void
   const fromId = n.from?.id;
   const act = (p: Promise<unknown>) => {
     setBusy(true);
-    p.catch(() => {}).finally(() => setBusy(false));
+    p.catch((e) => notifyError(`couldn't do that: ${errorMessage(e)}`)).finally(() => setBusy(false));
   };
 
   let text: React.ReactNode;

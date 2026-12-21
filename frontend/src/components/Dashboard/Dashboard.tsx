@@ -22,7 +22,6 @@ import { go } from "../../hooks/useHashRoute";
 import { useEscape } from "../../hooks/useEscape";
 import { COMMANDS } from "../../constants/commands";
 import { ROSTER_EVENT } from "./Main/RosterCard";
-import { NoticeBar } from "../common/NoticeBar";
 import { DOCS_EVENT, rememberDocsOpen } from "../../hooks/useDocsWidth";
 import { notify, notifyError, undoNow } from "../../utils/notice";
 import "../../index.css";
@@ -228,7 +227,6 @@ export const Dashboard: React.FC = () => {
   return (
     <div className="jqzz-app" data-phase={selectedAction?.phase ?? "IDLE"}>
       <div className="jqzz-dash">
-        <NoticeBar />
         <CommandPalette
           open={paletteOpen}
           onClose={() => setPaletteOpen(false)}

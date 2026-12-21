@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Loading } from "./components/common/Loading";
 import type { Place } from "./hooks/useSpace";
 import { Notifications } from "./components/common/Notifications";
+import { NoticeBar } from "./components/common/NoticeBar";
 import { ReturnToGame } from "./components/common/ReturnToGame";
 import { Tooltip } from "./components/common/Tooltip";
 import { useTouchDrag } from "./hooks/useTouchDrag";
@@ -44,6 +45,7 @@ function App() {
       {/* the shared background stays up while a page's code is on its way, with a small spinner if it takes a moment */}
       <Suspense fallback={<Loading page place={routePlace(where, a, b)} />}>{page(where, a, b, c)}</Suspense>
       <Notifications />
+      <NoticeBar />
       <ReturnToGame />
       <Tooltip />
     </>
