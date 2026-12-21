@@ -15,6 +15,7 @@ import { FoyerAccount } from "../common/FoyerAccount";
 import { SecretId } from "../common/SecretId";
 import { Glyph } from "../common/Glyph";
 import { useEscape } from "../../hooks/useEscape";
+import { useArmed } from "../../hooks/useArmed";
 
 interface IdentityModalProps {
   state?: PresenceState;
@@ -35,6 +36,7 @@ export const IdentityModal: React.FC<IdentityModalProps> = ({
   // Esc closes it, wherever it was opened from
   useEscape(!inline && state === "open", onClose);
   const { updateUser, register, login, logout } = useAuth();
+  const del = useArmed();
   const [name, setName] = useState(current?.name ?? "");
   const [handle, setHandle] = useState(current?.handle ?? "");
   const [email, setEmail] = useState(current?.email ?? "");
@@ -168,7 +170,7 @@ export const IdentityModal: React.FC<IdentityModalProps> = ({
 
   const handleDeleteAccount = async () => {
     if (!current) return;
-    if (!confirm("delete your account? your quizzes, pictures, stash, friends and drawings go with it, and it can't be undone. games you played stay in the other players' history.")) return;
+    if (!del.press()) return;
     setLoading(true);
     setError(null);
     try {
@@ -494,16 +496,22 @@ export const IdentityModal: React.FC<IdentityModalProps> = ({
                   <span className="jqzz-slide-btn-label">Switch user</span>
                 </button>
                 <button
-                  className="jqzz-modal-btn ghost danger jqzz-slide-btn"
+                  className={`jqzz-modal-btn ghost danger jqzz-slide-btn${del.armed ? " armed" : ""}`}
                   data-touch-tip
-                  aria-label="Delete account"
-                  title="delete account"
+                  aria-label={del.armed ? "Confirm deleting your account" : "Delete account"}
+                  title={del.armed ? "press again to delete your account and everything in it" : "delete account"}
+                  onBlur={del.disarm}
                   onClick={handleDeleteAccount}
                   disabled={loading}
                 >
                   <Glyph name="TRASH" size={15} />
-                  <span className="jqzz-slide-btn-label">Delete account</span>
+                  <span className="jqzz-slide-btn-label">{del.armed ? "press again to delete" : "Delete account"}</span>
                 </button>
+                {del.armed && (
+                  <p className="jqzz-annot" role="status">
+                    your quizzes, pictures, stash, friends and drawings go with it, and it can't be undone. games you played stay in the other players' history.
+                  </p>
+                )}
               </div>
             )}
           </div>

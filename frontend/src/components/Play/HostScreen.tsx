@@ -3,6 +3,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { useGame } from "../../hooks/useGame";
 import { go, joinUrl } from "../../hooks/useHashRoute";
 import { useEscape } from "../../hooks/useEscape";
+import { useArmed } from "../../hooks/useArmed";
 import { playService } from "../../services/playService";
 import type { GamePlayer, GameState } from "../../types/play";
 import { ConfirmButton, Countdown, Leaderboard, PlayerFace, PlayFrame, Podium, QuestionHead, QuestionImage, AnswerPicture } from "./PlayCommon";
@@ -206,20 +207,22 @@ const LobbyPlayer: React.FC<{
   act: (fn: () => Promise<GameState>) => Promise<boolean>;
   /** a roster game: taking them out frees their name */
   listed?: boolean;
-}> = ({ game, me, p, i, act, listed }) => (
-  <button
-    className={`jqzz-lobby-player${p.online ? "" : " away"}`}
-    style={{ "--i": i } as React.CSSProperties}
-    title="remove from the game"
-    onClick={() =>
-      confirm(listed ? `remove ${p.name} from the game? ${p.name} goes back on the list.` : `remove ${p.name} from the game?`) &&
-      act(() => playService.kick(game.code, me, p.id))
-    }
-  >
-    <PlayerFace player={p} viewerId={me} />
-    <span>{p.name}</span>
-  </button>
-);
+}> = ({ game, me, p, i, act, listed }) => {
+  const { armed, press, disarm } = useArmed();
+  return (
+    <button
+      className={`jqzz-lobby-player${p.online ? "" : " away"}${armed ? " armed" : ""}`}
+      style={{ "--i": i } as React.CSSProperties}
+      title={armed ? `press again to remove ${p.name}${listed ? "; they go back on the list" : ""}` : "remove from the game"}
+      aria-label={armed ? `Confirm removing ${p.name}` : `Remove ${p.name}`}
+      onBlur={disarm}
+      onClick={() => press() && act(() => playService.kick(game.code, me, p.id))}
+    >
+      <PlayerFace player={p} viewerId={me} />
+      <span>{armed ? `remove ${p.name}?` : p.name}</span>
+    </button>
+  );
+};
 
 /** a roster game's lobby: every name on the list, with whoever picked it, or waiting for them */
 const Expected: React.FC<{

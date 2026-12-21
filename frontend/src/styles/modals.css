@@ -809,3 +809,8 @@ select.jqzz-modal-input option {
     flex-wrap: wrap;
   }
 }
+
+.jqzz-modal-btn.danger.armed {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}

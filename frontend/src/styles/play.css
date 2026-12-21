@@ -376,6 +376,10 @@ a.jqzz-toolbar-btn {
     border-color: var(--danger);
   }
 }
+.jqzz-lobby-player.armed {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, var(--raised));
+}
 .jqzz-lobby-player.away {
   opacity: 0.5;
 }
