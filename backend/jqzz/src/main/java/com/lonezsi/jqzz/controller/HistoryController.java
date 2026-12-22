@@ -80,8 +80,18 @@ public class HistoryController {
         }
         Map<String, Object> m = summary(r, userId);
         m.put("players", r.getPlayers());
-        m.put("content", r.getContent() == null ? Map.of() : json.readValue(r.getContent(), Map.class));
+        m.put("content", content(r));
         return m;
+    }
+
+    /** The record's content, or {} when there is none or it can't be read. */
+    private Map<?, ?> content(GameRecord r) {
+        if (r.getContent() == null) return Map.of();
+        try {
+            return json.readValue(r.getContent(), Map.class);
+        } catch (tools.jackson.core.JacksonException e) {
+            return Map.of();
+        }
     }
 
     static Map<String, Object> summary(GameRecord r, String userId) {
