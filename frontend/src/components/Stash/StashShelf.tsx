@@ -626,7 +626,7 @@ const StashRow: React.FC<{
 
 const RenameField: React.FC<{ handle: string; onDone: (h: string | null) => void }> = ({ handle, onDone }) => {
   const [value, setValue] = useState(handle);
-  const valid = /^[a-zA-Z0-9_]+$/.test(value);
+  const valid = /^[a-zA-Z0-9_]{1,40}$/.test(value);
   return (
     <form
       className="jqzz-shelf-rename"
@@ -640,7 +640,8 @@ const RenameField: React.FC<{ handle: string; onDone: (h: string | null) => void
         value={value}
         autoFocus
         spellCheck={false}
-        aria-label="New name: letters, numbers and _"
+        aria-label="New name: letters, numbers and _, up to 40"
+        maxLength={40}
         aria-invalid={!valid}
         onChange={(e) => setValue(e.target.value.replace(/\s+/g, "_"))}
         onKeyDown={(e) => e.key === "Escape" && onDone(null)}

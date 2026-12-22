@@ -205,6 +205,15 @@ void uploadImage_invalidHandleFormat_throwsException() {
 }
 
 @Test
+void uploadImage_handleOver40_throwsException() {
+    String handle = "a".repeat(41);
+
+    assertThatThrownBy(() -> imageService.uploadImage(handle, "user123", ImageVisibility.PRIVATE, mockFile))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("up to 40");
+}
+
+@Test
 void uploadImage_invalidMimeType_throwsException() throws IOException {
     String handle = "logo";
     String ownerId = null;

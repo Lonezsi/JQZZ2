@@ -60,8 +60,8 @@ public class ImageService {
     public Image uploadImage(String handle, String ownerId, ImageVisibility visibility, MultipartFile file) throws IOException {
         String uploader = ownerId;
         // Validate handle format (alphanumeric, no colons)
-        if (!handle.matches("^[a-zA-Z0-9_]+$")) {
-            throw new IllegalArgumentException("Handle must contain only letters, numbers, and underscores");
+        if (!handle.matches("^[a-zA-Z0-9_]{1,40}$")) {
+            throw new IllegalArgumentException("Handle must contain only letters, numbers, and underscores, up to 40");
         }
 
         // Public images belong to everyone: they are looked up by handle with no owner

@@ -48,7 +48,7 @@ import tools.jackson.databind.json.JsonMapper;
 @Service
 public class StashService {
 
-    private static final String HANDLE = "^[a-zA-Z0-9_]+$";
+    private static final String HANDLE = "^[a-zA-Z0-9_]{1,40}$";
 
     private final StashItemRepository stash;
     private final GameRecordRepository records;
@@ -387,8 +387,8 @@ public class StashService {
             item.setPayload(json.writeValueAsString(shape));
         }
         String newHandle = handle == null || handle.isBlank() ? item.getHandle() : handle.trim();
-        if (!newHandle.matches(HANDLE)) {
-            throw bad("Handle must contain only letters, numbers, and underscores");
+        if (!newHandle.equals(item.getHandle()) && !newHandle.matches(HANDLE)) {
+            throw bad("Handle must contain only letters, numbers, and underscores, up to 40");
         }
         ImageVisibility newVisibility = visibility == null ? item.getVisibility() : visibility;
         String newOwner = newVisibility == ImageVisibility.PUBLIC ? null : item.getSavedBy();

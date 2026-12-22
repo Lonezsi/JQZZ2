@@ -167,6 +167,7 @@ class StashFlowTest {
         assertThat(JsonPath.<String>read(copy, "$.reference")).isEqualTo(carolAt + ":rivers_of_the_world");
         assertThat(send("PATCH", "/stash/" + copyId, carol, "{\"visibility\": \"PUBLIC\"}").statusCode()).isEqualTo(409);
         assertThat(send("PATCH", "/stash/" + copyId, carol, "{\"handle\": \"bad name!\"}").statusCode()).isEqualTo(400);
+        assertThat(send("PATCH", "/stash/" + copyId, carol, "{\"handle\": \"" + "a".repeat(300) + "\"}").statusCode()).isEqualTo(400);
         assertThat(send("DELETE", "/stash/" + quizItem, carol, null).statusCode()).isEqualTo(403);
 
         // opened, it is a quiz of carol's that still points at alice's picture
