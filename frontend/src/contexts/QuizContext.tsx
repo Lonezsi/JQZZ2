@@ -279,7 +279,7 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({
           persisted.current.set(id, full);
           setQuizzes((prev) => prev.map((q) => (q.id === id && q.summary ? full : q)));
         })
-        .catch(() => {})
+        .catch(() => notifyError("Could not load this quiz. Try again."))
         .finally(() => fetching.current.delete(id));
     },
     [setQuizzes],
