@@ -6,6 +6,7 @@ import com.lonezsi.jqzz.model.Quiz;
 import com.lonezsi.jqzz.model.User;
 import com.lonezsi.jqzz.repository.UserRepository;
 import com.lonezsi.jqzz.service.QuizService;
+import com.lonezsi.jqzz.util.Names;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -81,6 +82,7 @@ public class QuizController {
     @PostMapping
     public ResponseEntity<Quiz> create(@RequestBody Quiz quiz,
                                        @RequestAttribute(value = LoginKeyFilter.USER, required = false) String me) {
+        Names.checkQuizName(quiz.getName());
         // a quiz always has an author, and it is whoever the login key proves
         if (enforced) {
             if (me == null) return ResponseEntity.status(org.springframework.http.HttpStatus.UNAUTHORIZED).build();
@@ -103,6 +105,7 @@ public class QuizController {
     @PutMapping("/{id}")
     public ResponseEntity<Quiz> update(@PathVariable Long id, @RequestBody Quiz quiz,
                                        @RequestAttribute(value = LoginKeyFilter.USER, required = false) String me) {
+        Names.checkQuizName(quiz.getName());
         // only whoever made it saves over it (its login key proved who that is)
         String author = quizService.findById(id).map(Quiz::getAuthorId).orElse(null);
         if (enforced && !mayChange(author, me)) {

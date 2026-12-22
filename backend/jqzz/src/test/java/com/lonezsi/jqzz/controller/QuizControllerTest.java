@@ -29,6 +29,8 @@ import java.util.Optional;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.never;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -156,6 +158,37 @@ class QuizControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("New Name"));
+    }
+
+    @Test
+    void updateQuiz_nameOver255_isBadRequest() throws Exception {
+        mockMvc.perform(put("/quizzes/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"" + "a".repeat(300) + "\"}"))
+                .andExpect(status().isBadRequest());
+        verify(quizService, never()).update(any(), any());
+    }
+
+    @Test
+    void createQuiz_nameOver255_isBadRequest() throws Exception {
+        mockMvc.perform(post("/quizzes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"" + "a".repeat(300) + "\"}"))
+                .andExpect(status().isBadRequest());
+        verify(quizService, never()).create(any());
+    }
+
+    @Test
+    void updateQuiz_name255_isOk() throws Exception {
+        Quiz updatedQuiz = new Quiz();
+        updatedQuiz.setId(1L);
+        updatedQuiz.setName("a".repeat(255));
+        when(quizService.update(eq(1L), any(Quiz.class))).thenReturn(Optional.of(updatedQuiz));
+
+        mockMvc.perform(put("/quizzes/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"" + "a".repeat(255) + "\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
