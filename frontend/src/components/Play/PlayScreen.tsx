@@ -16,6 +16,7 @@ import { SaveFromGame } from "../Stash/SaveFromGame";
 import { BackButton } from "../common/BackButton";
 import { Confetti } from "../common/Confetti";
 import { errorMessage } from "../../services/api";
+import { notifyError } from "../../utils/notice";
 import { Glyph } from "../common/Glyph";
 import { Doodle } from "./Doodle";
 import { WhoAreYou } from "./WhoAreYou";
@@ -79,7 +80,7 @@ export const PlayScreen: React.FC<{ code: string }> = ({ code }) => {
     setLeaving(true);
     playService
       .leave(code, me)
-      .catch(() => {})
+      .catch((err) => notifyError(`couldn't leave the game: ${errorMessage(err)}`))
       .finally(() => go("/"));
   };
 
