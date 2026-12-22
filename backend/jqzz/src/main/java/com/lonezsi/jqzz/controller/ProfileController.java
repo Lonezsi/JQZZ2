@@ -110,7 +110,12 @@ public class ProfileController {
                 if (me.ranking() <= 3) podiums++;
             }
             if (r.getContent() == null) continue;
-            Map<String, Object> content = json.readValue(r.getContent(), Map.class);
+            Map<String, Object> content;
+            try {
+                content = json.readValue(r.getContent(), Map.class);
+            } catch (tools.jackson.core.JacksonException e) {
+                continue; // unreadable content: still a game, no per-type counts
+            }
             Map<String, Object> results = (Map<String, Object>) content.getOrDefault("results", Map.of());
             for (Map<String, Object> q : (List<Map<String, Object>>) content.getOrDefault("questions", List.of())) {
                 Map<String, Object> res = (Map<String, Object>) results.get(String.valueOf(q.get("key")));
