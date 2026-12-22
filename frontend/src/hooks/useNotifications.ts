@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { notificationService } from "../services/notificationService";
 import type { AppNotification } from "../services/notificationService";
+import { notifyError } from "../utils/notice";
 import { useWebSocket } from "./useWebSocket";
 
 // one copy for the page, shared by the corner stack and the profile
@@ -51,9 +52,12 @@ export function useNotifications() {
       notificationService
         .read(me, id)
         .then((l) => publish(me, l))
-        .catch(() => {});
+        .catch(() => {
+          reload();
+          notifyError("Could not mark that as read");
+        });
     },
-    [me],
+    [me, reload],
   );
   const readAll = useCallback(() => {
     if (!me) return;
@@ -61,8 +65,11 @@ export function useNotifications() {
     notificationService
       .readAll(me)
       .then((l) => publish(me, l))
-      .catch(() => {});
-  }, [me]);
+      .catch(() => {
+        reload();
+        notifyError("Could not mark that as read");
+      });
+  }, [me, reload]);
 
   return { list, unread: list.filter((n) => !n.read), read, readAll, reload };
 }
