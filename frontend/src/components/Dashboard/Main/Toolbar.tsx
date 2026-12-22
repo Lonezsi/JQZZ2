@@ -86,6 +86,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             className="jqzz-toolbar-name"
             value={quiz.name}
             aria-label="Quiz name"
+            maxLength={255}
             title="click to rename"
             spellCheck={false}
             onChange={(e) => renameQuiz(quiz.id, e.target.value)}

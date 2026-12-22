@@ -20,4 +20,14 @@ public final class Names {
         }
         return name;
     }
+
+    /** The longest quiz name its column holds. */
+    public static final int QUIZ_MAX = 255;
+
+    /** A quiz name must fit its column; a missing or blank one is left as it was. */
+    public static void checkQuizName(String name) {
+        if (name != null && name.length() > QUIZ_MAX) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A quiz name is up to " + QUIZ_MAX + " letters");
+        }
+    }
 }
