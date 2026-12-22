@@ -439,3 +439,43 @@
 .jqzz-toolbar-meta .jqzz-delete-quiz {
   height: 22px;
 }
+/* on touch, a 44px tall target that still looks 22px: the button grows down
+   (the name input is right above), the pill is drawn by ::before */
+@media (pointer: coarse) {
+  .jqzz-toolbar-meta .jqzz-delete-quiz {
+    position: relative;
+    isolation: isolate;
+    align-self: flex-start;
+    align-items: flex-start;
+    min-width: 44px;
+    height: 44px;
+    margin-bottom: -22px;
+    padding-top: 0;
+    border-color: transparent;
+    background: none;
+  }
+  .jqzz-toolbar-meta .jqzz-delete-quiz.armed {
+    border-color: transparent;
+    background: none;
+  }
+  .jqzz-toolbar-meta .jqzz-delete-quiz > * {
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .jqzz-toolbar-meta .jqzz-delete-quiz::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 22px;
+    z-index: -1;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    transition:
+      border-color var(--dur-1) var(--ease),
+      background var(--dur-1) var(--ease);
+  }
+  .jqzz-toolbar-meta .jqzz-delete-quiz.armed::before {
+    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 14%, var(--surface-solid));
+  }
+}
