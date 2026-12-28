@@ -57,6 +57,20 @@ export const PlayScreen: React.FC<{ code: string }> = ({ code }) => {
     [code],
   );
 
+  // "play again" puts the same game (same code, same question ids) back in
+  // the lobby: forget what this tab sent last round
+  const inLobby = game?.status === "LOBBY";
+  useEffect(() => {
+    if (!inLobby) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMine((all) => (Object.keys(all).length ? {} : all));
+    try {
+      sessionStorage.removeItem(STORE(code));
+    } catch {
+      /* private mode: nothing was kept */
+    }
+  }, [inLobby, code]);
+
   // in the game? if not, join it, but only until the game says no (the host
   // took you out, or it's full): then stop asking and say why. A game with a
   // roster waits for you to pick your name instead.
