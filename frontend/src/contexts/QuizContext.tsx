@@ -67,7 +67,7 @@ interface QuizContextType {
   /** a quiz the server just made, e.g. one opened from the stash */
   addQuiz: (quiz: Quiz) => void;
   /** steps from the stash, added to the end of a quiz */
-  appendActions: (quizId: number, actions: Action[]) => void;
+  appendActions: (quizId: number, actions: Action[]) => Promise<boolean>;
   /** a new quiz from a script, opened; resolves to it, or null when it couldn't be made */
   importScript: (name: string, script: string) => Promise<Quiz | null>;
   dropSnippet: (snippetId: string, at?: number) => void;
@@ -81,8 +81,9 @@ const QuizContext = createContext<QuizContextType | undefined>(undefined);
 const SAVE_DELAY_MS = 800;
 const RETRY_DELAY_MS = 3000;
 
+// a summary is never saved: it would overwrite the real quiz with its stripped copy
 const isDirty = (persisted: Map<number, Quiz>, q: Quiz) =>
-  persisted.get(q.id) !== q;
+  !q.summary && persisted.get(q.id) !== q;
 
 export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -187,15 +188,6 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({
     [setQuizzes, authorId],
   );
 
-  const appendActions = useCallback(
-    (quizId: number, actions: Action[]) =>
-      setQuizzes((prev) =>
-        // their labels are renamed where they'd clash with the quiz's, so they link to themselves
-        prev.map((q) => (q.id === quizId ? { ...q, actions: [...q.actions, ...freshRefs(actions, q.actions)] } : q)),
-      ),
-    [setQuizzes],
-  );
-
   // --- Persistence logic ---
   // A quiz is dirty when its object differs from the one last loaded from or
   // saved to the server; every edit produces a new object. Saves are queued
@@ -259,13 +251,15 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({
   // A quiz in full, in place of its summary: when it's opened, or earlier,
   // when the pointer rests on it in the list, so it's usually here by the
   // time it's clicked and opens without placeholders.
-  const fetching = useRef(new Set<number>());
+  const fetching = useRef(new Map<number, Promise<Quiz | null>>());
   const loadFull = useCallback(
-    (id: number) => {
+    (id: number): Promise<Quiz | null> => {
       const summary = quizzesRef.current.find((q) => q.id === id);
-      if (!summary?.summary || fetching.current.has(id)) return;
-      fetching.current.add(id);
-      quizService
+      if (!summary) return Promise.resolve(null);
+      if (!summary.summary) return Promise.resolve(summary);
+      const going = fetching.current.get(id);
+      if (going) return going;
+      const load = quizService
         .getOne(id)
         .then((res) => {
           const full = {
@@ -278,11 +272,36 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({
           // it's what the server has: loading it isn't an edit, so nothing to save
           persisted.current.set(id, full);
           setQuizzes((prev) => prev.map((q) => (q.id === id && q.summary ? full : q)));
+          return full;
         })
-        .catch(() => notifyError("Could not load this quiz. Try again."))
+        .catch(() => {
+          notifyError("Could not load this quiz. Try again.");
+          return null;
+        })
         .finally(() => fetching.current.delete(id));
+      fetching.current.set(id, load);
+      return load;
     },
     [setQuizzes],
+  );
+
+  // Steps from the stash go onto the whole quiz: the list may only hold its summary,
+  // and saving that would wipe the quiz's answers.
+  const appendActions = useCallback(
+    async (quizId: number, actions: Action[]) => {
+      const base = await loadFull(quizId);
+      if (!base) return false;
+      setQuizzes((prev) =>
+        prev.map((q) => {
+          if (q.id !== quizId) return q;
+          const t = q.summary ? base : q;
+          // their labels are renamed where they'd clash with the quiz's, so they link to themselves
+          return { ...t, actions: [...t.actions, ...freshRefs(actions, t.actions)] };
+        }),
+      );
+      return true;
+    },
+    [loadFull, setQuizzes],
   );
   useEffect(() => {
     if (listed?.summary) loadFull(listed.id);

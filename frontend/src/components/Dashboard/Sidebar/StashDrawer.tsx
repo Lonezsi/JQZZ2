@@ -148,8 +148,9 @@ export const StashDrawer: React.FC<{ me: string; quizId: number }> = ({ me, quiz
   const add = (item: StashItem) => {
     const actions = item.kind === "TYPE" ? typeToActions(readType(item)) : contentToActions(readContent(item));
     if (actions.length === 0) return;
-    appendActions(quizId, actions);
-    setAdded(item.id);
+    void appendActions(quizId, actions).then((ok) => {
+      if (ok) setAdded(item.id);
+    });
   };
 
   const describe = (item: StashItem) => {

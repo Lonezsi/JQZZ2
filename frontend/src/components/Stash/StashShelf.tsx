@@ -502,8 +502,9 @@ const StashRow: React.FC<{
   const addTo = (quizId: number) => {
     const quiz = mine.find((q) => q.id === quizId);
     if (!quiz) return;
-    appendActions(quizId, contentToActions(content));
-    setAdded({ id: quiz.id, name: quiz.name });
+    void appendActions(quizId, contentToActions(content)).then((ok) => {
+      if (ok) setAdded({ id: quiz.id, name: quiz.name });
+    });
   };
 
   return (
