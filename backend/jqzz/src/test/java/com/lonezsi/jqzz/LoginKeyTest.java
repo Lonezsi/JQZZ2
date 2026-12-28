@@ -64,6 +64,17 @@ class LoginKeyTest {
         assertThat(http.send(delete, HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
     }
 
+    @Test
+    void aBodyOverFiveMegabytesIsRefusedBeforeAnyKeyIsLooked() {
+        // no key at all: the size answer comes first, not the 401
+        String huge = "{\"name\": \"" + "x".repeat(6 * 1024 * 1024) + "\", \"actions\": []}";
+        try {
+            assertThat(send("POST", "/quizzes", null, huge).statusCode()).isEqualTo(413);
+        } catch (Exception e) {
+            throw new AssertionError(e);
+        }
+    }
+
     private String url(String path) {
         return "http://127.0.0.1:" + port + path;
     }

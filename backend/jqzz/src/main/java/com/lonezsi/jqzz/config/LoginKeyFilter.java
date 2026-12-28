@@ -37,6 +37,8 @@ import tools.jackson.databind.json.JsonMapper;
  * in the X-Login-Key header, or in the HttpOnly jqzz_key cookie set at login
  * (for writes only when the browser doesn't say the request is cross-site). Requests that name nobody pass as before.
  *
+ * A JSON body over {@link #MAX_BODY} (5 MB) is refused with 413 before any of that.
+ *
  * Controllers can read the proven id from the request attribute {@link #USER}.
  */
 @Component
@@ -46,6 +48,8 @@ public class LoginKeyFilter extends OncePerRequestFilter {
     public static final String HEADER = "X-Login-Key";
     public static final String COOKIE = "jqzz_key";
     public static final String USER = "jqzz.user";
+    /** the most JSON body that is read (and held in memory); more gets 413 */
+    static final int MAX_BODY = 5 * 1024 * 1024;
 
     private static final Set<String> PARAMS = Set.of("userId", "ownerId", "adminId");
     private static final Set<String> BODY_FIELDS = Set.of("userId", "adminId", "authorId", "hostId", "ownerId");
@@ -106,7 +110,12 @@ public class LoginKeyFilter extends OncePerRequestFilter {
         }
         String type = request.getContentType();
         if (!reading && type != null && type.contains("json")) {
-            byte[] body = request.getInputStream().readAllBytes();
+            // never buffer more than the cap: refuse before anyone's key is even looked at
+            byte[] body = request.getInputStream().readNBytes(MAX_BODY + 1);
+            if (body.length > MAX_BODY) {
+                response.sendError(HttpStatus.PAYLOAD_TOO_LARGE.value(), "that is too big");
+                return;
+            }
             req = new CachedBody(request, body);
             claimed.addAll(bodyClaims(body, request.getRequestURI().equals("/users/logout")));
         }
