@@ -216,6 +216,7 @@ public class StashService {
         Map<String, Object> shape = new LinkedHashMap<>();
         shape.put("name", type.toLowerCase().replace('_', ' ') + " shape");
         shape.put("questionType", type);
+        if (str(q.get("mode")) != null && !str(q.get("mode")).isBlank()) shape.put("mode", str(q.get("mode")));
         shape.put("answers", answers);
         shape.put("steps", steps);
         return shape;
@@ -421,7 +422,18 @@ public class StashService {
 
     @Transactional
     public void delete(Long id, String userId) {
-        stash.delete(mine(id, userId));
+        StashItem item = mine(id, userId);
+        Long imageId = item.getKind() == StashKind.DRAWING ? item.getImageId() : null;
+        stash.delete(item);
+        // a drawing's picture goes with it, unless another item still shows it
+        if (imageId != null && images.isUploadedBy(imageId, userId)
+                && stash.findByImageIdIn(List.of(imageId)).isEmpty()) {
+            try {
+                images.deleteImage(imageId, userId);
+            } catch (IllegalArgumentException | SecurityException e) {
+                // already gone
+            }
+        }
     }
 
     // ─── finding and using ─────────────────────────────────────────────

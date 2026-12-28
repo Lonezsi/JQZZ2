@@ -24,6 +24,7 @@ class DrawingStashTest {
     @Autowired
     private ImageService images;
 
+
     private static final String LAYERS = "{\"active\":0,\"layers\":[{\"name\":\"sky\",\"image\":\"data:image/webp;base64,AAAA\"}]}";
 
     @Test
@@ -64,5 +65,25 @@ class DrawingStashTest {
     void layersThatArentLayersAreRefused() {
         assertThatThrownBy(() -> stash.saveDrawing("x", null, null, "not json", Pic.png(1), "image/png"))
                 .isInstanceOf(ResponseStatusException.class);
+    }
+
+    @Test
+    void bigLayersSave() throws java.io.IOException {
+        String me = "drawer-" + System.nanoTime();
+        String big = "{\"layers\":[{\"image\":\"data:image/webp;base64," + "A".repeat(3_000_000) + "\"}]}";
+        StashItem drawn = stash.saveDrawing(me, null, "big", big, Pic.png(1), "image/png");
+        assertThat(drawn.getPayload()).hasSize(big.length());
+        // Tomcat's own form limit (2 MB by default) would refuse such a body before it got here
+        assertThat(java.nio.file.Files.readString(java.nio.file.Path.of("src/main/resources/application.properties")))
+                .contains("server.tomcat.max-http-form-post-size=6MB");
+    }
+
+    @Test
+    void deletingADrawingRemovesItsImage() {
+        String me = "drawer-" + System.nanoTime();
+        StashItem drawn = stash.saveDrawing(me, null, "gone", LAYERS, Pic.png(1), "image/png");
+        assertThat(images.getImageData(drawn.getImageId(), me)).isPresent();
+        stash.delete(drawn.getId(), me);
+        assertThat(images.getImageData(drawn.getImageId(), me)).isEmpty();
     }
 }

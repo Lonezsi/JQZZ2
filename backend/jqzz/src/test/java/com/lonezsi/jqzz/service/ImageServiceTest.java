@@ -182,6 +182,20 @@ class ImageServiceTest {
     }
 
     @Test
+    void deleteImage_uploaderOfPublicImage_success() {
+        Long id = 2L;
+        Image pub = new Image("logo", null, ImageVisibility.PUBLIC, new byte[0], "image/png");
+        pub.setId(id);
+        pub.setUploadedBy("user123");
+        when(imageRepository.findById(id)).thenReturn(Optional.of(pub));
+        
+
+        imageService.deleteImage(id, "user123");
+
+        verify(imageRepository).deleteById(id);
+    }
+
+    @Test
     void deleteImage_otherUsersImage_throwsSecurityException() {
         Long id = 1L;
         String currentUserId = "user123";

@@ -34,6 +34,9 @@ class StashFlowTest {
     @Autowired
     private ImageService images;
 
+    @Autowired
+    private com.lonezsi.jqzz.repository.GameRecordRepository records;
+
     private final HttpClient http = HttpClient.newHttpClient();
 
     @Test
@@ -266,5 +269,22 @@ class StashFlowTest {
         assertThat(payload).contains("ref=q1").contains("from=q1, overflow=6, ref=q2").contains("pick/votes");
         // and the list everyone sees never shows who's coming
         assertThat(send("GET", "/quizzes", null, null).body()).doesNotContain("Bence");
+    }
+
+    @Test
+    void aTypeSavedFromAQuestionKeepsItsMode() throws Exception {
+        String ann = register("Ann");
+        com.lonezsi.jqzz.model.GameRecord r = new com.lonezsi.jqzz.model.GameRecord();
+        r.setCode("MODE1");
+        r.setQuizName("Modes");
+        r.setHostId(ann);
+        r.setFinishedAt(java.time.LocalDateTime.now());
+        r.setPlayers(List.of(new com.lonezsi.jqzz.model.PlayerResult(ann, "Ann", 1, 1)));
+        r.setContent("{\"questions\":[{\"key\":1,\"text\":\"Q\",\"type\":\"USER_GENERATED\",\"mode\":\"write/none\",\"answers\":[]}],"
+                + "\"steps\":[{\"question\":1,\"phase\":\"QUESTION\",\"time\":20}]}");
+        long recordId = records.save(r).getId();
+        String type = send("POST", "/stash/as-type", ann,
+                "{\"recordId\": %d, \"questionKey\": 1}".formatted(recordId)).body();
+        assertThat((String) JsonPath.read(type, "$.payload")).contains("\"mode\":\"write/none\"");
     }
 }
