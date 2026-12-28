@@ -2,6 +2,7 @@ package com.lonezsi.jqzz.controller;
 
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,11 +10,13 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.lonezsi.jqzz.config.LoginKeyFilter;
 import com.lonezsi.jqzz.model.Notification;
 import com.lonezsi.jqzz.model.User;
 import com.lonezsi.jqzz.repository.UserRepository;
@@ -43,6 +46,9 @@ public class GoogleController {
     private final SimpMessagingTemplate messaging;
     private final LoginKeys keys;
     private final com.lonezsi.jqzz.config.KeyCookie cookie;
+    /** field-injected (not in the constructor) so a plain unit test builds it with keys off */
+    @Value("${jqzz.auth.enforce-login-key:true}")
+    private boolean enforced;
 
     public GoogleController(GoogleAuth google, UserRepository users, NotificationService notifications,
             SimpMessagingTemplate messaging, LoginKeys keys, com.lonezsi.jqzz.config.KeyCookie cookie) {
@@ -89,7 +95,9 @@ public class GoogleController {
     /** This account, tied to the Google account that just signed in. */
     @PostMapping("/{id}/google")
     @Transactional
-    public Map<String, Object> link(@PathVariable String id, @RequestBody Map<String, String> body) {
+    public Map<String, Object> link(@PathVariable String id, @RequestBody Map<String, String> body,
+            @RequestAttribute(value = LoginKeyFilter.USER, required = false) String me) {
+        ownOnly(id, me);
         User user = users.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No such user"));
         GoogleAuth.Account account = google.verify(body.get("credential"));
         users.findByGoogleSub(account.sub()).filter(other -> !other.getId().equals(id)).ifPresent(other -> {
@@ -111,10 +119,17 @@ public class GoogleController {
 
     @DeleteMapping("/{id}/google")
     @Transactional
-    public Map<String, Object> unlink(@PathVariable String id) {
+    public Map<String, Object> unlink(@PathVariable String id,
+            @RequestAttribute(value = LoginKeyFilter.USER, required = false) String me) {
+        ownOnly(id, me);
         User user = users.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No such user"));
         user.setGoogleSub(null);
         return UserController.self(users.save(user));
+    }
+
+    /** acting on account {id} takes that account's own key, however the path was spelled */
+    private void ownOnly(String id, String me) {
+        if (enforced && !id.equals(me)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "that isn't your account");
     }
 
     private String freeHandle(String name) {

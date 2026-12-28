@@ -75,13 +75,46 @@ class LoginKeyTest {
         }
     }
 
+    @Test
+    void encodedPathsAndCapitalisedTypesDoNotSkipTheCheck() throws Exception {
+        String alice = send("POST", "/users/register", null, "{\"name\": \"Alice\"}").body();
+        String aliceId = JsonPath.read(alice, "$.id");
+        String aliceKey = JsonPath.read(alice, "$.loginKey");
+        String bobKey = JsonPath.read(send("POST", "/users/register", null, "{\"name\": \"Bob\"}").body(), "$.loginKey");
+
+        String rename = "{\"name\": \"Mallory\"}";
+        assertThat(send("POST", "/%75sers/" + aliceId + "/name", bobKey, rename).statusCode()).isEqualTo(403);
+        assertThat(send("POST", "/users;x/" + aliceId + "/name", bobKey, rename).statusCode()).isEqualTo(403);
+        assertThat(send("POST", "/users/" + aliceId + ";x/name", bobKey, rename).statusCode()).isEqualTo(403);
+        assertThat(send("POST", "/%75sers/" + aliceId + "/google", bobKey, "{\"credential\": \"x\"}").statusCode()).isEqualTo(403);
+        assertThat(send("DELETE", "/%75sers/" + aliceId + "/google", bobKey, null).statusCode()).isEqualTo(403);
+        assertThat(send("POST", "/users/" + aliceId + "/handle", bobKey, "{\"handle\": \"mallory\"}").statusCode()).isEqualTo(403);
+        assertThat(send("POST", "/users/" + aliceId + "/update", bobKey, rename).statusCode()).isEqualTo(403);
+
+        // a capitalised content type still has its body read for who it names
+        String quiz = "{\"name\": \"Mine\", \"authorId\": \"%s\", \"actions\": []}".formatted(aliceId);
+        assertThat(send("POST", "/quizzes", bobKey, quiz, "application/JSON").statusCode()).isEqualTo(403);
+        assertThat(send("POST", "/quizzes", null, quiz, "application/JSON").statusCode()).isEqualTo(401);
+
+        // alice herself is unaffected, by any of these spellings
+        assertThat(send("POST", "/users/" + aliceId + "/name", aliceKey, "{\"name\": \"Al\"}").statusCode()).isEqualTo(200);
+        assertThat(send("POST", "/%75sers/" + aliceId + "/name", aliceKey, "{\"name\": \"Ali\"}").statusCode()).isEqualTo(200);
+        assertThat(send("POST", "/users/" + aliceId + "/handle", aliceKey, "{\"handle\": \"alice_ok\"}").statusCode()).isEqualTo(200);
+        assertThat(send("POST", "/users/" + aliceId + "/update", aliceKey, "{\"name\": \"Alice\"}").statusCode()).isEqualTo(200);
+        assertThat(send("POST", "/quizzes", aliceKey, quiz, "application/JSON").statusCode()).isEqualTo(200);
+    }
+
     private String url(String path) {
         return "http://127.0.0.1:" + port + path;
     }
 
     private HttpResponse<String> send(String method, String path, String key, String json) throws Exception {
+        return send(method, path, key, json, "application/json");
+    }
+
+    private HttpResponse<String> send(String method, String path, String key, String json, String type) throws Exception {
         HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(url(path)))
-            .header("Content-Type", "application/json")
+            .header("Content-Type", type)
             .method(method, json == null
                 ? HttpRequest.BodyPublishers.noBody()
                 : HttpRequest.BodyPublishers.ofString(json));

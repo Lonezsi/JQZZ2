@@ -142,7 +142,9 @@ public class UserController {
     }
 
     @PostMapping("/{id}/handle")
-    public ResponseEntity<Map<String, Object>> updateHandle(@PathVariable String id, @RequestBody Map<String,String> body) {
+    public ResponseEntity<Map<String, Object>> updateHandle(@PathVariable String id, @RequestBody Map<String,String> body,
+            @org.springframework.web.bind.annotation.RequestAttribute(value = LoginKeyFilter.USER, required = false) String me) {
+        ownOnly(id, me);
 
         User user = userRepository.findById(id).orElse(null);
         if (user == null) {
@@ -167,7 +169,9 @@ public class UserController {
     }
 
     @PostMapping("/{id}/name")
-    public ResponseEntity<Map<String, Object>> updateName(@PathVariable String id, @RequestBody Map<String,String> body) {
+    public ResponseEntity<Map<String, Object>> updateName(@PathVariable String id, @RequestBody Map<String,String> body,
+            @org.springframework.web.bind.annotation.RequestAttribute(value = LoginKeyFilter.USER, required = false) String me) {
+        ownOnly(id, me);
         return userRepository.findById(id)
                 .map(user -> {
                     user.setName(Names.cleanName(body.get("name")));
@@ -178,7 +182,9 @@ public class UserController {
     }
 
     @PostMapping("/{id}/update")
-    public ResponseEntity<Map<String, Object>> update(@PathVariable String id, @RequestBody Map<String, String> body) {
+    public ResponseEntity<Map<String, Object>> update(@PathVariable String id, @RequestBody Map<String, String> body,
+            @org.springframework.web.bind.annotation.RequestAttribute(value = LoginKeyFilter.USER, required = false) String me) {
+        ownOnly(id, me);
         return userRepository.findById(id)
                 .map(user -> {
                     if (body.containsKey("name")) user.setName(Names.cleanName(body.get("name")));
@@ -253,6 +259,11 @@ public class UserController {
     }
 
     /** the people list is for people with a key (every visitor has a guest one), not for the whole internet */
+    /** acting on account {id} takes that account's own key, however the path was spelled */
+    private void ownOnly(String id, String me) {
+        if (enforced && !id.equals(me)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "that isn't your account");
+    }
+
     private void needKey(String me) {
         if (enforced && me == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "log in again: this needs your login key");
     }

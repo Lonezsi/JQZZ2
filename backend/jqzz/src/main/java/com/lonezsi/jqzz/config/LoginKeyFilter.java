@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -15,6 +16,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.util.UriUtils;
 
 import com.lonezsi.jqzz.service.LoginKeys;
 
@@ -67,7 +69,7 @@ public class LoginKeyFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        String path = request.getRequestURI();
+        String path = normalPath(request);
         return "OPTIONS".equals(request.getMethod())
                 || path.startsWith("/ws")
                 || path.equals("/users/register")
@@ -91,7 +93,8 @@ public class LoginKeyFilter extends OncePerRequestFilter {
         String me = keys.owner(key).orElse(null);
         if (me != null) request.setAttribute(USER, me);
         // the admin panel acts on other people's things by design; AdminController checks it's the admin
-        if (request.getRequestURI().startsWith("/admin/")) {
+        String path = normalPath(request);
+        if (path.startsWith("/admin/")) {
             chain.doFilter(request, response);
             return;
         }
@@ -104,12 +107,12 @@ public class LoginKeyFilter extends OncePerRequestFilter {
             String v = request.getParameter(p);
             if (v != null && !v.isBlank()) claimed.add(v);
         }
-        String[] parts = request.getRequestURI().split("/");
+        String[] parts = path.split("/");
         if (!reading && parts.length >= 3 && "users".equals(parts[1]) && !USER_ROUTES.contains(parts[2])) {
             claimed.add(parts[2]);
         }
         String type = request.getContentType();
-        if (!reading && type != null && type.contains("json")) {
+        if (!reading && type != null && type.toLowerCase(Locale.ROOT).contains("json")) {
             // never buffer more than the cap: refuse before anyone's key is even looked at
             byte[] body = request.getInputStream().readNBytes(MAX_BODY + 1);
             if (body.length > MAX_BODY) {
@@ -117,7 +120,7 @@ public class LoginKeyFilter extends OncePerRequestFilter {
                 return;
             }
             req = new CachedBody(request, body);
-            claimed.addAll(bodyClaims(body, request.getRequestURI().equals("/users/logout")));
+            claimed.addAll(bodyClaims(body, path.equals("/users/logout")));
         }
 
         if (enforced && !claimed.isEmpty()) {
@@ -131,6 +134,25 @@ public class LoginKeyFilter extends OncePerRequestFilter {
             }
         }
         chain.doFilter(req, response);
+    }
+
+    /**
+     * The path the way Spring routes it: each segment with its ;params removed and
+     * percent-decoded, empty segments dropped. (/%75sers/ID and /users;x/ID are /users/ID.)
+     */
+    static String normalPath(HttpServletRequest request) {
+        StringBuilder out = new StringBuilder();
+        for (String seg : request.getRequestURI().split("/")) {
+            int semi = seg.indexOf(';');
+            if (semi >= 0) seg = seg.substring(0, semi);
+            try {
+                seg = UriUtils.decode(seg, StandardCharsets.UTF_8);
+            } catch (IllegalArgumentException e) {
+                // not valid escapes: keep it as written
+            }
+            if (!seg.isEmpty()) out.append('/').append(seg);
+        }
+        return out.length() == 0 ? "/" : out.toString();
     }
 
     private Set<String> bodyClaims(byte[] body, boolean logout) {
