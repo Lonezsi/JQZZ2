@@ -30,4 +30,39 @@ public final class Names {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A quiz name is up to " + QUIZ_MAX + " letters");
         }
     }
+
+    /** Question and answer fields must fit their columns (Question.java, Answer.java); a missing one is fine. */
+    public static void checkQuizContent(com.lonezsi.jqzz.model.Quiz quiz) {
+        if (quiz == null || quiz.getActions() == null) return;
+        // questions arrive inline as actions[].question (Quiz.questions is not read from JSON)
+        int qn = 0;
+        for (com.lonezsi.jqzz.model.Action action : quiz.getActions()) {
+            qn++;
+            com.lonezsi.jqzz.model.Question q = action == null ? null : action.getQuestion();
+            if (q == null) continue;
+            String where = "Step " + qn + "'s question ";
+            fits(q.getText(), 2000, where + "text");
+            fits(q.getElaborationText(), 4000, where + "explanation");
+            fits(q.getOptions(), 500, where + "options");
+            fits(q.getMode(), 40, where + "mode");
+            fits(q.getImageUrl(), 255, where + "picture link");
+            fits(q.getElaborationImageUrl(), 255, where + "explanation picture link");
+            if (q.getAnswers() == null) continue;
+            int an = 0;
+            for (com.lonezsi.jqzz.model.Answer a : q.getAnswers()) {
+                an++;
+                if (a == null) continue;
+                String aw = "Step " + qn + ", answer " + an + ": ";
+                fits(a.getText(), 1000, aw + "text");
+                fits(a.getMatch(), 1000, aw + "pair");
+                fits(a.getImageUrl(), 255, aw + "picture link");
+            }
+        }
+    }
+
+    private static void fits(String value, int max, String what) {
+        if (value != null && value.length() > max) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, what + " is up to " + max + " letters");
+        }
+    }
 }

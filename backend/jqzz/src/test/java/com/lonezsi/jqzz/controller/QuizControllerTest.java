@@ -191,6 +191,54 @@ class QuizControllerTest {
                 .andExpect(status().isOk());
     }
 
+    private static String promptBody(int n) {
+        return "{\"name\":\"q\",\"actions\":[{\"time\":0,\"orderIndex\":0,\"question\":{\"text\":\"" + "a".repeat(n) + "\"}}]}";
+    }
+
+    @Test
+    void updateQuiz_promptOver2000_isBadRequest() throws Exception {
+        mockMvc.perform(put("/quizzes/1").contentType(MediaType.APPLICATION_JSON).content(promptBody(2001)))
+                .andExpect(status().isBadRequest())
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertTrue(String.valueOf(result.getResolvedException().getMessage()).contains("2000")))
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertTrue(String.valueOf(result.getResolvedException().getMessage()).contains("text")));
+        verify(quizService, never()).update(any(), any());
+    }
+
+    @Test
+    void createQuiz_promptOver2000_isBadRequest() throws Exception {
+        mockMvc.perform(post("/quizzes").contentType(MediaType.APPLICATION_JSON).content(promptBody(2001)))
+                .andExpect(status().isBadRequest())
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertTrue(String.valueOf(result.getResolvedException().getMessage()).contains("2000")));
+        verify(quizService, never()).create(any());
+    }
+
+    @Test
+    void updateQuiz_prompt2000_isOk() throws Exception {
+        Quiz saved = new Quiz();
+        saved.setId(1L);
+        when(quizService.update(eq(1L), any(Quiz.class))).thenReturn(Optional.of(saved));
+        mockMvc.perform(put("/quizzes/1").contentType(MediaType.APPLICATION_JSON).content(promptBody(2000)))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void updateQuiz_answerTextOver1000_isBadRequest() throws Exception {
+        mockMvc.perform(put("/quizzes/1").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"actions\":[{\"time\":0,\"orderIndex\":0,\"question\":{\"text\":\"x\",\"answers\":[{\"value\":0,\"text\":\"" + "a".repeat(1001) + "\"}]}}]}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertTrue(String.valueOf(result.getResolvedException().getMessage()).contains("1000")));
+        verify(quizService, never()).update(any(), any());
+    }
+
+    @Test
+    void updateQuiz_imageLinkOver255_isBadRequest() throws Exception {
+        mockMvc.perform(put("/quizzes/1").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"actions\":[{\"time\":0,\"orderIndex\":0,\"question\":{\"imageUrl\":\"" + "a".repeat(256) + "\"}}]}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertTrue(String.valueOf(result.getResolvedException().getMessage()).contains("255")));
+        verify(quizService, never()).update(any(), any());
+    }
+
     @Test
     void updateQuiz_notFound() throws Exception {
         when(quizService.update(eq(999L), any(Quiz.class))).thenReturn(Optional.empty());
