@@ -31,13 +31,14 @@ public final class Names {
         }
     }
 
-    /** Question and answer fields must fit their columns (Question.java, Answer.java); a missing one is fine. */
+    /** Question and answer fields and step notes must fit their columns (Question.java, Answer.java, Action.java); a missing one is fine. */
     public static void checkQuizContent(com.lonezsi.jqzz.model.Quiz quiz) {
         if (quiz == null || quiz.getActions() == null) return;
         // questions arrive inline as actions[].question (Quiz.questions is not read from JSON)
         int qn = 0;
         for (com.lonezsi.jqzz.model.Action action : quiz.getActions()) {
             qn++;
+            if (action != null) fits(action.getPreview(), 2000, "Step " + qn + "'s text");
             com.lonezsi.jqzz.model.Question q = action == null ? null : action.getQuestion();
             if (q == null) continue;
             String where = "Step " + qn + "'s question ";

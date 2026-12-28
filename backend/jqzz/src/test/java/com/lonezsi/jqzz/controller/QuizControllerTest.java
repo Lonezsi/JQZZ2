@@ -239,6 +239,28 @@ class QuizControllerTest {
         verify(quizService, never()).update(any(), any());
     }
 
+    private static String noteBody(int n) {
+        return "{\"name\":\"q\",\"actions\":[{\"time\":0,\"orderIndex\":0,\"phase\":\"TEXT\",\"preview\":\"" + "a".repeat(n) + "\"}]}";
+    }
+
+    @Test
+    void updateQuiz_noteOver2000_isBadRequest() throws Exception {
+        mockMvc.perform(put("/quizzes/1").contentType(MediaType.APPLICATION_JSON).content(noteBody(2001)))
+                .andExpect(status().isBadRequest())
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertTrue(String.valueOf(result.getResolvedException().getMessage()).contains("Step 1")))
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertTrue(String.valueOf(result.getResolvedException().getMessage()).contains("2000")));
+        verify(quizService, never()).update(any(), any());
+    }
+
+    @Test
+    void updateQuiz_note2000_isOk() throws Exception {
+        Quiz saved = new Quiz();
+        saved.setId(1L);
+        when(quizService.update(eq(1L), any(Quiz.class))).thenReturn(Optional.of(saved));
+        mockMvc.perform(put("/quizzes/1").contentType(MediaType.APPLICATION_JSON).content(noteBody(2000)))
+                .andExpect(status().isOk());
+    }
+
     @Test
     void updateQuiz_notFound() throws Exception {
         when(quizService.update(eq(999L), any(Quiz.class))).thenReturn(Optional.empty());
